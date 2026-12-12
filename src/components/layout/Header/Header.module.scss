@@ -5,6 +5,12 @@
   width: 100%;
   z-index: 2;
   padding-block: 2rem;
+  // 1ms нужен Firefox: без ненулевой длительности анимация не применяется
+  animation: header-blur 1ms linear both;
+  // обязательно ПОСЛЕ shorthand animation, иначе он сбрасывается
+  animation-timeline: scroll(root block);
+  // эффект набирает силу на первых 12rem прокрутки
+  animation-range: 0 12rem;
 
   &__wrapper {
     display: flex;
@@ -14,7 +20,7 @@
   }
 
   &__logo {
-    @include focus {
+    @include hover-focus {
       .header__title {
         color: $color-primary;
       }
@@ -23,6 +29,7 @@
 
   &__title {
     font-family: var(--font-syncopate);
+    transition: color 0.2s;
   }
 
   &Nav {
@@ -64,5 +71,14 @@
     &__text {
       transition: color 0.2s;
     }
+  }
+}
+
+@keyframes header-blur {
+  from {
+    background-color: rgb(0 0 0 / 0);
+  }
+  to {
+    background-color: $color-dark;
   }
 }

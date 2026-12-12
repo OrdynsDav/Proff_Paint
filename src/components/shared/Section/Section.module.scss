@@ -1,0 +1,41 @@
+@layer base {
+  .section {
+    position: relative;
+  }
+
+  .section[data-variant="light"] {
+    background-color: $color-white;
+    color: $color-text-on-light;
+  }
+
+  .section[data-variant="dark"] {
+    background-color: $color-dark;
+    color: $color-text-on-dark;
+  }
+
+  .section[data-spacing="md"] {
+    padding-block: $gap-xl;
+  }
+
+  .section[data-spacing="lg"] {
+    padding-block: $gap-2xl;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-lg;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $gap-md;
+  }
+
+  .action {
+    flex-shrink: 0;
+  }
+}

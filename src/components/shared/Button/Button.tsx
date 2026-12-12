@@ -38,7 +38,7 @@ export default function Button(props: ButtonProps) {
     const {
       variant = "primary",
       size = "md",
-      rounded = "md",
+      rounded = "sm",
       fullWidth,
       className,
       ...rest
@@ -59,7 +59,7 @@ export default function Button(props: ButtonProps) {
   const {
     variant = "primary",
     size = "md",
-    rounded = "md",
+    rounded = "sm",
     fullWidth,
     className,
     type = "button",

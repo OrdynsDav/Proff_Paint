@@ -1,0 +1,14 @@
+.root {
+  width: 100%;
+  min-width: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: $radius-lg;
+  user-select: none;
+}

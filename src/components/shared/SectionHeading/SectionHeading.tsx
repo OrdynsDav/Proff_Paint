@@ -1,0 +1,48 @@
+import type { ReactNode } from "react";
+import { cn } from "@/helpers/cn";
+import styles from "./SectionHeading.module.scss";
+import Text from "../Text/Text";
+
+type SectionHeadingProps = {
+  label?: ReactNode;
+  title?: ReactNode;
+  variant?: "light" | "dark";
+  className?: string;
+};
+
+export default function SectionHeading({
+  label,
+  title,
+  variant = "light",
+  className,
+}: SectionHeadingProps) {
+  if (!label && !title) return null;
+
+  return (
+    <div className={cn(styles.heading, className)}>
+      {label && (
+        <Text
+          as="span"
+          size="sm"
+          weight="bold"
+          variant="onPrimary"
+          className={styles.label}
+        >
+          {label}
+        </Text>
+      )}
+      {title && (
+        <Text
+          as="h2"
+          size="2xl"
+          weight="bold"
+          leading="tight"
+          fluid="cqi"
+          variant={variant === "dark" ? "inverted" : "default"}
+        >
+          {title}
+        </Text>
+      )}
+    </div>
+  );
+}

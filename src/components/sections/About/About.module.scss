@@ -1,0 +1,20 @@
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: $gap-xl;
+
+  @include down(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-sm;
+  }
+
+  &__btn {
+    width: fit-content;
+  }
+}

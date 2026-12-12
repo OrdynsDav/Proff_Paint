@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
       @use "mixins" as *;
     `,
   },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "images.wallpaperscraft.ru" },
+    ],
+  },
 };
 
 export default nextConfig;
