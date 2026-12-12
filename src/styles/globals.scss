@@ -23,6 +23,13 @@
 
   a {
     text-decoration: none;
+    outline: none;
+  }
+
+  @include hover-focus {
+    a {
+      outline: none;
+    }
   }
 
   img {
@@ -31,6 +38,13 @@
     width: 100%;
     height: auto;
     user-select: none;
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
   }
 
   ul {

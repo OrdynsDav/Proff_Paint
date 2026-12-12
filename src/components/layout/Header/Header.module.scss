@@ -14,8 +14,11 @@
   }
 
   &__logo {
-    width: 6rem;
-    height: 6rem;
+    @include focus {
+      .header__title {
+        color: $color-primary;
+      }
+    }
   }
 
   &__title {

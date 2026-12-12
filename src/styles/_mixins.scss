@@ -97,3 +97,10 @@ $breakpoints: (
     @content;
   }
 }
+
+@mixin focus {
+    &:focus,
+    &:focus-visible {
+        @content;
+    }
+}

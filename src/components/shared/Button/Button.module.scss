@@ -42,11 +42,6 @@ $radii: (
       border-color 0.2s,
       color 0.2s;
 
-    &:focus-visible {
-      outline: 2px solid $color-primary;
-      outline-offset: 2px;
-    }
-
     &:active {
       transform: scale(0.98);
     }
@@ -83,7 +78,7 @@ $radii: (
     background-color: $color-primary;
     color: $color-text-on-primary;
 
-    @include hover {
+    @include hover-focus {
       background-color: $color-primary-hover;
     }
   }
@@ -93,7 +88,7 @@ $radii: (
     border-color: $color-primary;
     color: $color-text-on-light;
 
-    @include hover {
+    @include hover-focus {
       background-color: $color-primary;
       color: $color-text-on-primary;
     }
@@ -103,7 +98,7 @@ $radii: (
     background-color: $color-white;
     color: $color-text-on-light;
 
-    @include hover {
+    @include hover-focus {
       background-color: $color-primary;
       color: $color-text-on-primary;
     }

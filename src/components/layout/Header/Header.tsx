@@ -10,7 +10,7 @@ export default function Header() {
     <header className={styles.header}>
       <Container>
         <div className={styles.header__wrapper}>
-          <Link href={ROUTES.home}>
+          <Link className={styles.header__logo} href={ROUTES.home}>
             <Text
               className={styles.header__title}
               variant="paper"
