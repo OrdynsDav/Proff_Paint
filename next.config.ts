@@ -1,10 +1,19 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  sassOptions: {
+    loadPaths: [path.join(process.cwd(), "src/styles")],
+    additionalData: `
+      @use "variables" as *;
+      @use "sizes" as *;
+      @use "mixins" as *;
+    `,
+  },
 };
 
 export default nextConfig;

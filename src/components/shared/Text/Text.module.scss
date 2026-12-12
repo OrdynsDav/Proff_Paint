@@ -1,0 +1,102 @@
+@use "@/styles/variables" as *;
+@use "@/styles/sizes" as *;
+
+// размер: (фиксированный, vw, cqi)
+$sizes: (
+  "xs": (
+    0.75rem,
+    $text-xs,
+    $text-xs-cq,
+  ),
+  "sm": (
+    0.875rem,
+    $text-sm,
+    $text-sm-cq,
+  ),
+  "base": (
+    1rem,
+    $text-base,
+    $text-base-cq,
+  ),
+  "lg": (
+    1.125rem,
+    $text-lg,
+    $text-lg-cq,
+  ),
+  "xl": (
+    1.25rem,
+    $text-xl,
+    $text-xl-cq,
+  ),
+  "2xl": (
+    1.5rem,
+    $text-2xl,
+    $text-2xl-cq,
+  ),
+  "3xl": (
+    2rem,
+    $text-3xl,
+    $text-3xl-cq,
+  ),
+);
+
+$weights: (
+  "normal": $font-weight-normal,
+  "medium": $font-weight-medium,
+  "semibold": $font-weight-semibold,
+  "bold": $font-weight-bold,
+);
+
+$leadings: (
+  "tight": $leading-tight,
+  "normal": $leading-normal,
+  "relaxed": $leading-relaxed,
+);
+
+$variants: (
+  "default": $color-text-on-light,
+  "muted": $color-text-muted,
+  "accent": $color-primary,
+  "inverted": $color-text-on-dark,
+  "onPrimary": $color-text-on-primary,
+  "paper": $color-white,
+);
+
+@layer base {
+  .text {
+    margin: 0;
+    font-family: var(--font-montserrat), sans-serif;
+  }
+
+  // порядок важен: сначала фиксированный размер, потом fluid
+  @each $name, $s in $sizes {
+    .text[data-size="#{$name}"] {
+      font-size: nth($s, 1);
+
+      &[data-fluid="vw"] {
+        font-size: nth($s, 2);
+      }
+      &[data-fluid="cqi"] {
+        font-size: nth($s, 3);
+      }
+    }
+  }
+
+  @each $name, $value in $weights {
+    .text[data-weight="#{$name}"] {
+      font-weight: $value;
+    }
+  }
+
+  @each $name, $value in $leadings {
+    .text[data-leading="#{$name}"] {
+      line-height: $value;
+    }
+  }
+
+  @each $name, $value in $variants {
+    .text[data-variant="#{$name}"] {
+      color: $value;
+    }
+  }
+}

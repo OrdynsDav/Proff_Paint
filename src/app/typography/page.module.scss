@@ -1,0 +1,65 @@
+@use "@/styles/variables" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 2rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// нужен для fluid="cqi"
+.cq {
+  container-type: inline-size;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid $color-border;
+  padding-bottom: 0.5rem;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: 4rem repeat(4, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: baseline;
+}
+
+.matrixRow {
+  display: contents;
+}
+
+.variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.variantCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.light   { background: $color-white; border: 1px solid $color-border; }
+.dark    { background: $color-dark; }
+.primary { background: $color-primary; }
+
+.leadings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+}

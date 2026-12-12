@@ -1,0 +1,65 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  padding-block: 2rem;
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $gap-md-cq;
+  }
+
+  &__logo {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  &__title {
+    font-family: var(--font-syncopate);
+  }
+
+  &Nav {
+    display: flex;
+
+    &__list {
+      display: flex;
+      gap: $gap-sm-cq;
+    }
+
+    &__link {
+      position: relative;
+      display: inline-block;
+      padding-block: 0.25rem;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 0.07rem;
+        background-color: $color-primary;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+      }
+
+      @include hover-focus {
+        &::after {
+          transform: scaleX(1);
+        }
+
+        .headerNav__text {
+          color: $color-primary;
+        }
+      }
+    }
+
+    &__text {
+      transition: color 0.2s;
+    }
+  }
+}

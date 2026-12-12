@@ -1,0 +1,99 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+
+// ============ БРЕЙКПОИНТЫ ============
+$breakpoints: (
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+  "xxl": 1536px,
+) !default;
+
+// приватные помощники (с _ не видны снаружи модуля)
+@function _bp($value) {
+  @if meta.type-of($value) == "number" {
+    @return $value;
+  }
+  @if map.has-key($breakpoints, $value) {
+    @return map.get($breakpoints, $value);
+  }
+  @error "Неизвестный брейкпоинт: #{$value}. Доступны: #{map.keys($breakpoints)}";
+}
+
+// px → em для @media (не зависит от font-size элементов)
+@function _em($px) {
+  @return math.div($px, 16px) * 1em;
+}
+
+// px → rem для @container
+@function _rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
+
+// ============ МЕДИАЗАПРОСЫ (mobile-first) ============
+
+// от брейкпоинта и шире
+@mixin up($bp) {
+  @media (min-width: #{_em(_bp($bp))}) {
+    @content;
+  }
+}
+
+// строго уже брейкпоинта
+@mixin down($bp) {
+  @media (max-width: #{_em(_bp($bp)) - 0.00125em}) {
+    @content;
+  }
+}
+
+// от $from включительно до $to не включая
+@mixin between($from, $to) {
+  @media (min-width: #{_em(_bp($from))}) and (max-width: #{_em(_bp($to)) - 0.00125em}) {
+    @content;
+  }
+}
+
+// ============ КОНТЕЙНЕРНЫЕ ЗАПРОСЫ ============
+// у родителя должен быть container-type: inline-size
+
+@mixin cq-up($bp) {
+  @container (min-width: #{_rem(_bp($bp))}) {
+    @content;
+  }
+}
+
+@mixin cq-down($bp) {
+  @container (max-width: #{_rem(_bp($bp)) - 0.00625rem}) {
+    @content;
+  }
+}
+
+// ============ ПРОЧИЕ ЗАПРОСЫ ============
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// ============ HOVER ============
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin hover-focus {
+  @include hover {
+    @content;
+  }
+
+  &:focus-visible {
+    @content;
+  }
+}
