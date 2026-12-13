@@ -16,7 +16,7 @@ export default function About() {
           <SectionHeading
             label={label}
             title={title}
-            titleSize="2xl"
+            titleSize="xl"
           />
           <Text variant="muted" fluid={"cqi"}>{description}</Text>
           <Button className={styles.about__btn} href={link.href}>

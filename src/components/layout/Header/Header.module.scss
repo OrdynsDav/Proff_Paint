@@ -37,6 +37,10 @@
   &Nav {
     display: flex;
 
+    @include down(sm) {
+      display: none;
+    }
+
     &__list {
       display: flex;
       gap: $gap-sm-cq;

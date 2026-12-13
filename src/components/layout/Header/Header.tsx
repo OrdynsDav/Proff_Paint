@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { ROUTES } from "@/config/routes";
 import Image from "next/image";
+import MobileMenu from "../MobileMenu/MobileMenu";
 
 export default function Header() {
   return (
@@ -12,15 +13,6 @@ export default function Header() {
       <Container>
         <div className={styles.header__wrapper}>
           <Link className={styles.header__logo} href={ROUTES.home}>
-            {/* <Text
-              className={styles.header__title}
-              variant="paper"
-              size="lg"
-              leading="tight"
-              weight="bold"
-            >
-              {siteConfig.name}
-            </Text> */}
             <Image src="/logo-removebg.png" alt="" width={120} height={90} />
           </Link>
           <nav className={styles.headerNav}>
@@ -43,6 +35,7 @@ export default function Header() {
               })}
             </ul>
           </nav>
+          <MobileMenu />
         </div>
       </Container>
     </header>
