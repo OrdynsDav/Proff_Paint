@@ -9,7 +9,7 @@ export const siteConfig = {
     { label: "Проекты", href: ROUTES.projects },
   ],
   hero: {
-    bg: "/hero.webp",
+    bg: "/hero.png",
     bgWidth: 547,
     get bgHeight() {
       return this.bgWidth / 1.5;
