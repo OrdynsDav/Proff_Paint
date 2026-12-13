@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import styles from "./Text.module.scss";
 import { cn } from "@/helpers/cn";
 
-type Size = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
+export type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
 type Weight = "normal" | "medium" | "semibold" | "bold";
 type Variant = "default" | "muted" | "accent" | "inverted" | "onPrimary" | "paper";
 type Leading = "tight" | "normal" | "relaxed";
@@ -10,7 +10,7 @@ type Fluid = "vw" | "cqi" | false;
 
 type OwnProps<T extends ElementType> = {
   as?: T;
-  size?: Size;
+  size?: TextSize;
   fluid?: Fluid;
   weight?: Weight;
   variant?: Variant;

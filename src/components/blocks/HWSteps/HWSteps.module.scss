@@ -1,0 +1,69 @@
+.hwsteps {
+  flex: 1;
+  container-type: inline-size;
+  --badge: 3rem;
+  --icon: 10rem;      // высота самой большой иконки (160px), чтобы строки совпадали
+  --arrow: 2.625rem;  // = размер ArrowRight (42px)
+  --step-gap: 1rem;   // отступ между бейджем, иконкой и текстом
+
+  &__list {
+    display: flex;
+    align-items: flex-start;
+    gap: $gap-sm-cq;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @container (max-width: 40rem) {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+  }
+
+  &__arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--arrow);
+    height: var(--arrow);
+    color: $color-primary;
+    // центр стрелки = центр иконки
+    margin-top: calc(var(--badge) + var(--step-gap) + (var(--icon) - var(--arrow)) / 2);
+
+    @container (max-width: 40rem) {
+      margin-top: 0;
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--step-gap);
+  text-align: center;
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: var(--badge);
+    height: var(--badge);
+    border-radius: 50%;
+    background: $color-primary;
+    font-size: $text-base-cq;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--icon);
+  }
+}
