@@ -65,5 +65,10 @@
     justify-content: center;
     width: 100%;
     height: var(--icon);
+
+    svg {
+      width: 70%;
+      height: 70%;
+    }
   }
 }

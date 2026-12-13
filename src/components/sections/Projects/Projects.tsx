@@ -5,6 +5,7 @@ import Section from "@/components/shared/Section/Section";
 import Text from "@/components/shared/Text/Text";
 import { ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
+import styles from "./Projects.module.scss"
 
 export default function Projects() {
   const { label, title, items } = siteConfig.projects;
@@ -14,12 +15,10 @@ export default function Projects() {
       label={label}
       title={title}
       action={
-        <div>
-          <Button href={ROUTES.gallery}>
-            <Text weight="semibold">Посмотреть все</Text>
-            <ArrowRight />
-          </Button>
-        </div>
+        <Button className={styles.btn} href={ROUTES.gallery}>
+          <Text weight="semibold">Посмотреть все</Text>
+          <ArrowRight />
+        </Button>
       }
     >
       <ProjectsSlider items={items} />

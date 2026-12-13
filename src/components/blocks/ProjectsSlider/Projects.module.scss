@@ -58,6 +58,11 @@
   display: flex;
   justify-content: center;
   gap: $gap-sm;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 }
 
 // Планшет: запас сверху (центр растёт вверх) и снизу (подпись центра
