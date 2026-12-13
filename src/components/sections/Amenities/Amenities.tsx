@@ -13,7 +13,7 @@ const amenities: BannerProps[] = [
   },
   {
     image: "https://images.wallpaperscraft.ru/image/single/origami_samolet_art_128345_1280x720.jpg",
-    title: "Огнезащиита конструкций",
+    title: "Огнезащита конструкций",
     description: "Повышаем пожарную безопасность",
   },
   {

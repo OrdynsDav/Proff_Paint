@@ -178,6 +178,9 @@ importers:
       swiper:
         specifier: ^14.5.0
         version: 14.5.0
+      typograf:
+        specifier: ^7.9.1
+        version: 7.9.1
     devDependencies:
       '@types/node':
         specifier: ^20
@@ -2031,6 +2034,10 @@ packages:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
     hasBin: true
+
+  typograf@7.9.1:
+    resolution: {integrity: sha512-dlOdmWyGkwkH5JhNLbUvcKxKwKwEL2muaZbm3AqOPPpI5gzNSxjOElVN03INqj+0N5+B7xCmAYb51RaQtHLb/g==}
+    engines: {node: '>= 4'}
 
   unbox-primitive@1.1.0:
     resolution: {integrity: sha512-nWJ91DjeOkej/TA8pXQ3myruKpKEYgqvpw9lz4OPHj/NWFNluYrjbz9j01CJ8yKQd2g4jFoOkINCTW2I5LEEyw==}
@@ -4099,6 +4106,8 @@ snapshots:
       - supports-color
 
   typescript@5.9.3: {}
+
+  typograf@7.9.1: {}
 
   unbox-primitive@1.1.0:
     dependencies:

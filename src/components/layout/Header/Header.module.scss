@@ -4,7 +4,6 @@
   left: 0;
   width: 100%;
   z-index: 2;
-  padding-block: 2rem;
   // 1ms нужен Firefox: без ненулевой длительности анимация не применяется
   animation: header-blur 1ms linear both;
   // обязательно ПОСЛЕ shorthand animation, иначе он сбрасывается
@@ -20,6 +19,9 @@
   }
 
   &__logo {
+    img {
+      width: max(5rem, 8cqi);
+    }
     @include hover-focus {
       .header__title {
         color: $color-primary;

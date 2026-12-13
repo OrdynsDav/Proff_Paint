@@ -33,5 +33,26 @@ export const siteConfig = {
   howWeWork: {
     label: "Как мы работаем",
     title: "Простой процесс от заявки до результата",
+  },
+  partners: {
+    label: "Наши партнеры"
   }
 };
+
+export type Partner = {
+  id: string;
+  name: string;
+  logo: string;
+};
+
+export const partners: Partner[] = [
+  { id: "alessi", name: "Alessi", logo: "/brands/brand-alessi.png" },
+  { id: "eva-solo", name: "Eva Solo", logo: "/brands/brand-Eva-Solo.png" },
+  { id: "flos", name: "Flos", logo: "/brands/brand-flos.png" },
+  { id: "hay", name: "HAY", logo: "/brands/brand-hay.png" },
+  { id: "joseph-joseph", name: "Joseph Joseph", logo: "/brands/brand-Joseph-Joseph.png" },
+  { id: "klober", name: "Klöber", logo: "/brands/brand-klober.png" },
+  { id: "louis-poulsen", name: "Louis Poulsen", logo: "/brands/brand-Louis-Poulsen.png" },
+  { id: "magisso", name: "Magisso", logo: "/brands/brand-Magisso.png" },
+  { id: "witra", name: "Witra", logo: "/brands/brand-witra.png" },
+]

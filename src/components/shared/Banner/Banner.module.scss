@@ -15,7 +15,11 @@
     }
 
     &__content {
-        padding: 0.5rem 1rem;
+      padding: 0.5rem 1rem;
+    }
+
+    &__imageWrap {
+      border-radius: $radius-sm $radius-sm 0 0;
     }
   }
 }

@@ -1,21 +1,32 @@
 .root {
   width: 100%;
-  flex: 1 0 0;
-  min-width: 25rem;
+  min-width: 0;
+  flex: none;
 
-  @include cq-down(xl) {
-    flex: none; // в column-reverse flex-basis: 0 даёт нестабильную высоту
+  @include cq-up(xl) {
+    flex: 1 0 0;
+    min-width: 25rem;
   }
 }
 
 .gallery {
-  // slidesPerView=2 → слайд = W/2, высота картинки = (W/2) * 1.5 = 0.75W → 4/3
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9; 
   width: 100%;
   opacity: 1;
   transition: opacity 0.3s ease;
 
-  // До инициализации Swiper (SSR и первые кадры гидратации)
+  @include up(md) {
+    aspect-ratio: 2 / 1;
+    max-width: 85vw;
+    margin-inline: auto;
+
+    @include cq-up(xl) {
+      aspect-ratio: 4 / 3;
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+
   &:not(:global(.swiper-initialized)) {
     opacity: 0;
     visibility: hidden;
@@ -26,8 +37,16 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 16 / 9; 
   object-fit: cover;
   border-radius: $radius-lg;
   user-select: none;
+
+  @include up(md) {
+    aspect-ratio: 1 / 1; 
+
+    @include cq-up(xl) {
+      aspect-ratio: 2 / 3; 
+    }
+  }
 }

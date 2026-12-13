@@ -1,6 +1,6 @@
-import Image from "next/image";
 import styles from "./Banner.module.scss";
 import Text from "../Text/Text";
+import SkeletonImage from "../SkeletonImage/SkeletonImage";
 
 export type BannerProps = {
   image: string;
@@ -11,7 +11,8 @@ export type BannerProps = {
 export default function Banner({ image, title, description }: BannerProps) {
   return (
     <article className={styles.banner}>
-      <Image
+      <SkeletonImage
+        wrapperClassName={styles.banner__imageWrap}
         className={styles.banner__image}
         src={image}
         alt={`Обложка ${title}`}
@@ -19,8 +20,12 @@ export default function Banner({ image, title, description }: BannerProps) {
         height={150}
       />
       <div className={styles.banner__content}>
-        <Text as="h3" weight="semibold" size="lg" fluid="cqi">{title}</Text>
-        <Text fluid="cqi" size="sm">{description}</Text>
+        <Text as="h3" weight="semibold" size="lg" fluid="cqi">
+          {title}
+        </Text>
+        <Text fluid="cqi" size="sm">
+          {description}
+        </Text>
       </div>
     </article>
   );

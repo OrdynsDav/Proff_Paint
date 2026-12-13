@@ -9,6 +9,7 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import { cn } from "@/helpers/cn";
 import styles from "./AboutGallery.module.scss";
+import SkeletonImage from "@/components/shared/SkeletonImage/SkeletonImage";
 
 type GalleryImage = { id: string; src: string; alt: string };
 
@@ -41,8 +42,8 @@ export default function AboutGallery({ images, className }: AboutGalleryProps) {
         modules={[EffectCoverflow]}
         effect="coverflow"
         centeredSlides
-        slidesPerView={2}
-        spaceBetween={0}
+        slidesPerView={1}
+        spaceBetween={16} // мобильная версия: отступ между слайдами
         loop
         speed={700}
         onSwiper={(swiper) => {
@@ -51,20 +52,34 @@ export default function AboutGallery({ images, className }: AboutGalleryProps) {
         coverflowEffect={{
           rotate: 0,
           depth: 0,
-          stretch: "37.5%", 
-          scale: 0.75,
+          stretch: 0,
+          scale: 1,
           modifier: 1,
           slideShadows: false,
+        }}
+        breakpoints={{
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 0, // десктоп: как раньше
+            coverflowEffect: {
+              rotate: 0,
+              depth: 0,
+              stretch: "37.5%",
+              scale: 0.75,
+              modifier: 1,
+              slideShadows: false,
+            },
+          },
         }}
       >
         {items.map(({ id, src, alt }) => (
           <SwiperSlide key={id}>
-            <Image
+            <SkeletonImage
               src={src}
               alt={alt}
               width={480}
               height={720}
-              sizes="(max-width: 768px) 80vw, 480px"
+              sizes="(min-width: 768px) 480px, 100vw"
               draggable={false}
               className={styles.image}
               quality={100}

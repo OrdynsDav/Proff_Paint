@@ -1,6 +1,8 @@
+import { Children } from "react";
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import styles from "./Text.module.scss";
 import { cn } from "@/helpers/cn";
+import { t } from "@/lib/typograf";
 
 export type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
 type Weight = "normal" | "medium" | "semibold" | "bold";
@@ -15,12 +17,18 @@ type OwnProps<T extends ElementType> = {
   weight?: Weight;
   variant?: Variant;
   leading?: Leading;
+  typograf?: boolean;
   className?: string;
   children?: ReactNode;
 };
 
 export type TextProps<T extends ElementType> = OwnProps<T> &
   Omit<ComponentPropsWithoutRef<T>, keyof OwnProps<T>>;
+
+const typographChildren = (children: ReactNode): ReactNode =>
+  Children.map(children, (child) =>
+    typeof child === "string" ? t(child) : child,
+  );
 
 export default function Text<T extends ElementType = "p">({
   as,
@@ -29,7 +37,9 @@ export default function Text<T extends ElementType = "p">({
   weight = "normal",
   variant = "default",
   leading = "normal",
+  typograf = true,
   className,
+  children,
   ...rest
 }: TextProps<T>) {
   const Component: ElementType = as ?? "p";
@@ -43,6 +53,8 @@ export default function Text<T extends ElementType = "p">({
       data-variant={variant}
       data-leading={leading}
       {...rest}
-    />
+    >
+      {typograf ? typographChildren(children) : children}
+    </Component>
   );
 }

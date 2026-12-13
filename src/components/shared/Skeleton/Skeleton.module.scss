@@ -1,0 +1,102 @@
+@layer base {
+  .skeleton {
+    --sk-base: #{$color-border};
+    --sk-highlight: #{color-mix(in srgb, $color-dark 20%, transparent)};
+    --sk-animation-delay: 3s;
+
+    display: block;
+    width: var(--sk-width, 100%);
+    height: var(--sk-height, auto);
+    background-color: var(--sk-base);
+  }
+
+  .skeleton[data-tone="dark"] {
+    --sk-base: #{rgb(255 255 255 / 0.08)};
+    --sk-highlight: #{rgb(255 255 255 / 0.16)};
+  }
+
+  // варианты
+  .skeleton[data-variant="text"] {
+    height: var(--sk-height, 1em);
+    border-radius: 0.25rem;
+  }
+
+  .skeleton[data-variant="rect"] {
+    min-height: 1rem;
+    aspect-ratio: var(--sk-aspect, auto);
+    border-radius: inherit;
+  }
+
+  .skeleton[data-variant="circle"] {
+    aspect-ratio: var(--sk-aspect, 1 / 1);
+    border-radius: 999px;
+  }
+
+  // скругление поверх варианта
+  .skeleton[data-rounded="none"] {
+    border-radius: 0;
+  }
+  .skeleton[data-rounded="md"] {
+    border-radius: $radius-md;
+  }
+  .skeleton[data-rounded="lg"] {
+    border-radius: $radius-lg;
+  }
+  .skeleton[data-rounded="full"] {
+    border-radius: 999px;
+  }
+
+  // несколько строк
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-2xs;
+    width: var(--sk-width, 100%);
+
+    .skeleton {
+      width: 100%;
+    }
+
+    .skeleton[data-last] {
+      width: 60%;
+    }
+  }
+
+  // анимации
+  @keyframes pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes wave {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  .skeleton[data-animation="pulse"] {
+    animation: pulse var(--sk-animation-delay) ease-in-out infinite;
+  }
+
+  .skeleton[data-animation="wave"] {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--sk-highlight) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: wave var(--sk-animation-delay) linear infinite;
+  }
+
+  // последним, чтобы перебить анимации выше
+  @include reduced-motion {
+    .skeleton[data-animation] {
+      animation: none;
+    }
+  }
+}
