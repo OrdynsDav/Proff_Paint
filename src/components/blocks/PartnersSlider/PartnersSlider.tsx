@@ -6,7 +6,7 @@ import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import SkeletonImage from "@/components/shared/SkeletonImage/SkeletonImage";
-import type { Partner } from "@/config/site";
+import type { Partner } from "@/data/site";
 import styles from "./PartnersSlider.module.scss";
 
 type PartnersSliderProps = {
