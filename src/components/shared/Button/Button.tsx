@@ -3,12 +3,12 @@ import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 import { cn } from "@/helpers/cn";
 import styles from "./Button.module.scss";
 
-type Variant = "primary" | "outline" | "light";
+export type ButtonVariant = "primary" | "outline" | "light";
 type Size = "sm" | "md" | "lg";
 type Rounded = "none" | "sm" | "md" | "lg" | "full";
 
 type OwnProps = {
-  variant?: Variant;
+  variant?: ButtonVariant;
   size?: Size;
   rounded?: Rounded;
   fullWidth?: boolean;
@@ -33,6 +33,10 @@ function isLink(props: ButtonProps): props is ButtonAsLink {
   return props.href !== undefined;
 }
 
+// якорь на этой же странице: "#footer"
+const isAnchor = (href: unknown): href is string =>
+  typeof href === "string" && href.startsWith("#");
+
 export default function Button(props: ButtonProps) {
   if (isLink(props)) {
     const {
@@ -41,19 +45,34 @@ export default function Button(props: ButtonProps) {
       rounded = "sm",
       fullWidth,
       className,
+      href,
       ...rest
     } = props;
 
-    return (
-      <Link
-        className={cn(styles.button, className)}
-        data-variant={variant}
-        data-size={size}
-        data-rounded={rounded}
-        data-full={fullWidth || undefined}
-        {...rest}
-      />
-    );
+    const common = {
+      className: cn(styles.button, className),
+      "data-variant": variant,
+      "data-size": size,
+      "data-rounded": rounded,
+      "data-full": fullWidth || undefined,
+    };
+
+    // Для якоря обычный <a>: браузер сам прокрутит, без роутера Next
+    if (isAnchor(href)) {
+      // пропсы, которые есть только у next/link, не должны попасть в DOM
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { prefetch, replace, scroll, ...anchorRest } = rest;
+
+      return (
+        <a
+          href={href}
+          {...common}
+          {...(anchorRest as ComponentPropsWithoutRef<"a">)}
+        />
+      );
+    }
+
+    return <Link href={href} {...common} {...rest} />;
   }
 
   const {

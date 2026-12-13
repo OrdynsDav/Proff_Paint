@@ -1,4 +1,16 @@
+import type { ButtonVariant } from "@/components/shared/Button/Button";
 import { ROUTES } from "./routes";
+
+type HeroLinks = {
+  variant?: ButtonVariant;
+  title: string;
+  href: string;
+};
+
+const heroLinks: HeroLinks[] = [
+  { title: "Рассчитать стоимость", href: ROUTES.price },
+  { variant: "light", title: "Связаться с нами", href: "#footer" },
+];
 
 export const siteConfig = {
   name: "Proff Paint",
@@ -14,7 +26,9 @@ export const siteConfig = {
     get bgHeight() {
       return this.bgWidth / 1.5;
     },
+    title: "Proff Paint",
     subtitle: "Профессиональная покраска любой сложности",
+    links: heroLinks,
   },
   about: {
     label: "О нас",
@@ -121,6 +135,15 @@ export const siteConfig = {
         title: "Складской комплекс в Подмосковье",
       },
     ],
+  },
+  footer: {
+    bg: "/footer.jpg",
+    bgWidth: 1920,
+    get bgHeight() {
+      return this.bgWidth / 1.777777777;
+    },
+    title: "Расчитаем стоимость вашего проекта",
+    subtitle: "Оставьте заявку, и мы свяжемся с вами в ближайшее время",
   },
 };
 

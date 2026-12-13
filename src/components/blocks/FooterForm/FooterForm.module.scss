@@ -1,0 +1,109 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm;
+  width: 100%;
+  max-width: 38.25rem;
+  padding: calc($gap-sm + .5rem) $gap-sm;
+  box-sizing: border-box;
+  border-radius: $radius-sm;
+  background: $color-white;
+
+  @include up("md") {
+    gap: $gap-md;
+    padding: $gap-md;
+  }
+
+  // В колонке форма не растягивается, в строке делит ширину с текстом
+  @include up("lg") {
+    flex: 1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-2xs;
+}
+
+.input {
+  width: 100%;
+  height: fluid(2.75, 3.6875); // 44 → 59px
+  padding-inline: fluid(1, 1.75); // 16 → 28px
+  box-sizing: border-box;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-white;
+  font-family: inherit;
+  font-size: $text-base; // не меньше 16px, чтобы iOS не зумил при фокусе
+  font-weight: $font-weight-medium;
+  color: $color-text-on-light;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: $color-text-muted;
+    opacity: 0.7;
+  }
+
+  @include focus {
+    border-color: $color-primary;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.textarea {
+  height: auto;
+  min-height: fluid(6, 9.375); // 96 → 150px
+  padding-block: fluid(0.75, 1.5); // 12 → 24px
+  line-height: $leading-normal;
+  resize: none;
+}
+
+// Должен идти после .input, чтобы перебить рамку и в состоянии focus
+.invalid {
+  border-color: $color-error;
+
+  @include focus {
+    border-color: $color-error;
+  }
+}
+
+.fieldFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $gap-xs;
+}
+
+.error {
+  min-width: 0; // позволяет длинной ошибке переноситься
+  margin: 0;
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: $color-error;
+  text-align: left;
+}
+
+.success {
+  margin: 0;
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  text-align: center;
+  color: $color-success;
+}
+
+.counter {
+  flex-shrink: 0;
+  margin: 0 0 0 auto; // прижимает вправо, даже когда ошибки нет
+  font-size: $text-xs;
+  line-height: $leading-normal;
+  color: $color-text-muted;
+}
+
+.counterError {
+  color: $color-error;
+}

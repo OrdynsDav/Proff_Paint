@@ -9,6 +9,17 @@
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.6875rem;
+  }
+
+  @include reduced-motion {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     display: flex;
     flex-direction: column;

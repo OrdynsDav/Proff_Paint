@@ -1,0 +1,57 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__wrapper {
+    width: 100%;
+    padding-block: fluid(4, 8) fluid(2, 4); // 64 → 160px
+  }
+
+  &__background {
+    position: absolute;
+    inset: 0;
+    background: $color-overlay;
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  // Мобильные: колонка по центру
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $gap-lg-cq;
+    text-align: center;
+
+    // От lg: контент слева, форма справа
+    @include up("lg") {
+      flex-direction: row;
+      gap: $gap-sm-cq;
+      text-align: left;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $gap-xs;
+
+    @include up("lg") {
+      flex: 1;
+      align-items: flex-start;
+    }
+  }
+}

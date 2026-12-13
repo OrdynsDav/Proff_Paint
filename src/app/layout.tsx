@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syncopate, Montserrat } from "next/font/google";
 import "@/styles/globals.scss";
 import Header from "@/components/layout/Header/Header";
+import Footer from "@/components/layout/Footer/Footer";
 
 const syncopate = Syncopate({
   variable: "--font-syncopate",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Header />
         <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -1,0 +1,43 @@
+import Container from "@/components/shared/Container/Container";
+import styles from "./Footer.module.scss";
+import { siteConfig } from "@/config/site";
+import Image from "next/image";
+import Text from "@/components/shared/Text/Text";
+import FooterForm from "@/components/blocks/FooterForm/FooterForm";
+
+export default function Footer() {
+  const { bg, bgHeight, bgWidth, title, subtitle } = siteConfig.footer;
+  
+  return (
+    <footer className={styles.footer} id="footer">
+      <Container>
+        <div className={styles.footer__wrapper}>
+          <div className={styles.footer__background}>
+            <Image
+              className={styles.footer__img}
+              src={bg}
+              alt="Фоновое изображение подвала Proff Paint"
+              width={bgWidth}
+              height={bgHeight}
+            />
+          </div>
+          <div className={styles.footer__inner}>
+            <div className={styles.footer__content}>
+              <Text
+                variant="paper"
+                size="2xl"
+                weight="semibold"
+                as="h2"
+                leading="tight"
+              >
+                {title}
+              </Text>
+              <Text variant="paper">{subtitle}</Text>
+            </div>
+            <FooterForm />
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
+}

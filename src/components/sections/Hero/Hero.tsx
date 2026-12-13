@@ -7,6 +7,8 @@ import { ROUTES } from "@/config/routes";
 import Button from "@/components/shared/Button/Button";
 
 export default function Hero() {
+  const { bg, bgHeight, bgWidth, title, subtitle, links } = siteConfig.hero;
+
   return (
     <section className={styles.hero}>
       <Container>
@@ -14,10 +16,10 @@ export default function Hero() {
           <div className={styles.hero__background}>
             <Image
               className={styles.hero__img}
-              src={siteConfig.hero.bg}
+              src={bg}
               alt="Фоновое изображение главной секции Proff Paint"
-              width={siteConfig.hero.bgWidth}
-              height={siteConfig.hero.bgHeight}
+              width={bgWidth}
+              height={bgHeight}
               fetchPriority="high"
             />
           </div>
@@ -31,17 +33,20 @@ export default function Hero() {
                 variant="paper"
                 weight="bold"
               >
-                {siteConfig.name}
+                {title}
               </Text>
-              <Text className={styles.hero__subtitle} variant="paper">{siteConfig.hero.subtitle}</Text>
+              <Text className={styles.hero__subtitle} variant="paper">
+                {subtitle}
+              </Text>
             </div>
             <div className={styles.hero__actions}>
-              <Button href={ROUTES.price} rounded="sm">
-                <Text>Рассчитать стоимость</Text>
-              </Button>
-              <Button href={ROUTES.price} variant="light" rounded="sm">
-                <Text>Связаться с нами</Text>
-              </Button>
+              {links.map(({variant, title, href}) => {
+                return (
+                  <Button key={href} href={href} rounded="sm" variant={variant}>
+                    <Text>{title}</Text>
+                  </Button>
+                );
+              })}
             </div>
           </div>
         </div>
