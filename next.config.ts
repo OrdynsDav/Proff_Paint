@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.wallpaperscraft.ru" },
     ],
+    qualities: [100, 95, 90, 85, 80]
   },
 };
 

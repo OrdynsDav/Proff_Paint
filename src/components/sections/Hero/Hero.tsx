@@ -18,6 +18,7 @@ export default function Hero() {
               alt="Фоновое изображение главной секции Proff Paint"
               width={siteConfig.hero.bgWidth}
               height={siteConfig.hero.bgHeight}
+              fetchPriority="high"
             />
           </div>
           <div className={styles.hero__content}>

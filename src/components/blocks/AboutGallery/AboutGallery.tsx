@@ -64,9 +64,10 @@ export default function AboutGallery({ images, className }: AboutGalleryProps) {
               alt={alt}
               width={480}
               height={720}
-              sizes="(max-width: 768px) 40vw, 20vw"
+              sizes="(max-width: 768px) 80vw, 480px"
               draggable={false}
               className={styles.image}
+              quality={100}
             />
           </SwiperSlide>
         ))}

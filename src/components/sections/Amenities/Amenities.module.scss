@@ -1,0 +1,39 @@
+.amenities {
+  container-type: inline-size;
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $gap-sm-cq;
+
+    // 2 колонки
+    @container (min-width: 40rem) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    // 3 колонки (сетка на 6 долей)
+    @container (min-width: 60rem) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  &__item {
+    // 2 колонки: одиночный последний элемент на всю ширину
+    @container (min-width: 40rem) {
+      &:where(:last-child:nth-child(odd)) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    // 3 колонки: обычный элемент = 2 доли из 6
+    @container (min-width: 60rem) {
+      grid-column: span 2;
+
+      // Если в последней строке 2 элемента, каждый занимает 3 доли (т.е. вместе всю строку)
+      &:last-child:nth-child(3n + 2),
+      &:nth-last-child(2):nth-child(3n + 1) {
+        grid-column: span 3;
+      }
+    }
+  }
+}

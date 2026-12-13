@@ -31,6 +31,7 @@ export default function Header() {
                         className={styles.headerNav__text}
                         size="sm"
                         variant="paper"
+                        weight="medium"
                       >
                         {label}
                       </Text>

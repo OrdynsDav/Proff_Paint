@@ -4,6 +4,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: $gap-xs;
+
+    @include cq-down(md) {
+      font-size: $text-xl-cq;
+    }
   }
 
   .label {

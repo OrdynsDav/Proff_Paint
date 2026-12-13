@@ -33,15 +33,15 @@ export const projects: ProjectImage[] = [
 export default function About() {
   const {label, title, description, link} = siteConfig.about
   return (
-    <Section>
-      <div className={styles.about}>
+    <Section className={styles.about} containerClassName={styles.about__container}>
+      <div className={styles.about__wrapper}>
         <AboutGallery images={projects} />
         <div className={styles.about__content}>
           <SectionHeading
             label={label}
             title={title}
           />
-          <Text variant="muted">{description}</Text>
+          <Text variant="muted" fluid={"cqi"}>{description}</Text>
           <Button className={styles.about__btn} href={link.href}>
             {link.label}
           </Button>

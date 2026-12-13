@@ -1,22 +1,35 @@
 // ============ РАЗМЕРЫ ТЕКСТА ============
 
-/* Размеры текста: по viewport */
-$text-xs: clamp(0.75rem, 0.729rem + 0.104vw, 0.8125rem);
-$text-sm: clamp(0.875rem, 0.854rem + 0.104vw, 0.9375rem);
-$text-base: clamp(1rem, 0.979rem + 0.104vw, 1.0625rem);
-$text-lg: clamp(1.625rem, 1.583rem + 0.208vw, 1.75rem);
-$text-xl: clamp(1.75rem, 1.667rem + 0.417vw, 2rem);
-$text-2xl: clamp(2.5rem, 2.35rem + 0.625vw, 2.875rem);
-$text-3xl: clamp(3rem, 2.8rem + 3.417vw, 4.5rem);
+@use "sass:math";
 
-/* Размеры текста: по контейнеру (cqi) */
-$text-xs-cq: clamp(0.75rem, 0.729rem + 0.104cqi, 0.8125rem);
-$text-sm-cq: clamp(0.875rem, 0.854rem + 0.104cqi, 0.9375rem);
-$text-base-cq: clamp(1rem, 0.979rem + 0.104cqi, 1.0625rem);
-$text-lg-cq: clamp(1.625rem, 1.583rem + 0.208cqi, 1.75rem);
-$text-xl-cq: clamp(1.75rem, 1.667rem + 0.417cqi, 2rem);
-$text-2xl-cq: clamp(2rem, 1.875rem + 0.625cqi, 2.375rem);
-$text-3xl-cq: clamp(2.25rem, 2.167rem + 0.417cqi, 2.5rem);
+// Все значения в rem. $from/$to: границы viewport (или контейнера) в rem.
+// Viewport: 360px → 1440px (22.5rem → 90rem)
+// Контейнер: 320px → 1200px (20rem → 75rem)
+@function fluid($min, $max, $from: 22.5, $to: 90, $unit: vw) {
+  $slope: math.div($max - $min, $to - $from);
+  $intercept: $min - $slope * $from;
+  $k: math.div(math.round($slope * 100 * 1000), 1000);
+  $b: math.div(math.round($intercept * 10000), 10000);
+  @return clamp(#{$min}rem, #{$b}rem + #{$k}#{$unit}, #{$max}rem);
+}
+
+/* По viewport */
+$text-xs: fluid(0.75, 0.875); // 12 → 14px
+$text-sm: fluid(0.875, 1); // 14 → 16px
+$text-base: fluid(1, 1.125); // 16 → 18px
+$text-lg: fluid(1.25, 1.75); // 20 → 28px
+$text-xl: fluid(1.5, 2.5); // 24 → 40px
+$text-2xl: fluid(2, 3.5); // 32 → 56px
+$text-3xl: fluid(2.5, 5); // 40 → 80px
+
+/* По контейнеру (cqi) */
+$text-xs-cq: fluid(0.75, 0.875, 20, 75, cqi);
+$text-sm-cq: fluid(0.875, 1, 20, 75, cqi);
+$text-base-cq: fluid(1, 1.125, 20, 75, cqi);
+$text-lg-cq: fluid(1.25, 1.75, 20, 75, cqi);
+$text-xl-cq: fluid(1.5, 2.5, 20, 75, cqi);
+$text-2xl-cq: fluid(2, 3.5, 20, 75, cqi);
+$text-3xl-cq: fluid(2.5, 4.5, 20, 75, cqi);
 
 /* Межстрочный интервал */
 $leading-tight: 1.2;
@@ -55,4 +68,4 @@ $radius-md: 0.5rem;
 $radius-lg: 1rem;
 
 // ============ ОТСТУПЫ ============
-$container-padding-inline: clamp(0.75rem, 1rem + 1.25cqi, 4rem)
+$container-padding-inline: clamp(0.75rem, 1rem + 1.25cqi, 4rem);

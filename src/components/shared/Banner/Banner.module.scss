@@ -1,0 +1,21 @@
+@layer base {
+  .banner {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: $radius-sm;
+    border: 0.07rem solid $color-border;
+
+    &__image {
+      width: 100%;
+      height: max(8rem, 30cqi);
+    }
+
+    &__content {
+        padding: 0.5rem 1rem;
+    }
+  }
+}

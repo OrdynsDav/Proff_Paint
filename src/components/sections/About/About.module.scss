@@ -1,17 +1,24 @@
 .about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: $gap-xl;
+  &__container {
+    container-type: inline-size;
+  }
 
-  @include down(md) {
-    grid-template-columns: minmax(0, 1fr);
+  &__wrapper {
+    display: flex;
+    /* grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); */
+    align-items: center;
+    gap: $gap-lg;
+
+    @include cq-down(xl) {
+      flex-direction: column-reverse;
+    }
   }
 
   &__content {
     display: flex;
     flex-direction: column;
     gap: $gap-sm;
+    flex: 1;
   }
 
   &__btn {
