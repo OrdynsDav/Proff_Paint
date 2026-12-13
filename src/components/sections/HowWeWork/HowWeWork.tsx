@@ -12,7 +12,6 @@ export default function HowWeWork() {
       <div className={styles.hwwork__wrapper}>
         <SectionHeading
           className={styles.hwwork__heading}
-          titleSize="xl"
           label={label}
           title={title}
         />

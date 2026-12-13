@@ -1,0 +1,91 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap-sm;
+  width: 100%;
+}
+
+.gallery {
+  width: 100%;
+  padding-block: 0 1rem;
+
+  &:not(:global(.swiper-initialized)) {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// на самом слайде transform не трогаем: Swiper может перебить его своими стилями
+.slide {
+  height: auto;
+  position: relative;
+}
+
+.card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm;
+  transform: translateX(var(--shift, 0%)); // % от ширины карточки
+  transition: transform var(--dur, 0ms) ease; // --dur выставляет Swiper (0 при драге)
+}
+
+.media {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transform: scale(var(--scale, 1));
+  transition: transform var(--dur, 0ms) ease;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9; // планшет и мобильная
+  object-fit: cover;
+  user-select: none;
+}
+
+.caption {
+  text-align: center;
+  font-weight: $font-weight-medium;
+  transform: translateY(var(--lift, 0px));
+  transition: transform var(--dur, 0ms) ease;
+}
+
+.arrows {
+  display: flex;
+  justify-content: center;
+  gap: $gap-sm;
+}
+
+// Планшет: запас сверху (центр растёт вверх) и снизу (подпись центра
+// опускается). % считается от ширины блока, как и размер слайдов.
+// Боковой запас не нужен: соседи и так обрезаются краем контейнера.
+@media (min-width: 768px) {
+  .gallery {
+    padding-block: 4%;
+  }
+}
+
+// Десктоп: квадратные картинки и запас со всех сторон
+// (крайние слайды сдвигаются наружу).
+@media (min-width: 1280px) {
+  .gallery {
+    --pad: 4%;
+    padding: var(--pad);
+  }
+
+  .image {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@include reduced-motion {
+  .card,
+  .media,
+  .caption {
+    transition: none;
+  }
+}

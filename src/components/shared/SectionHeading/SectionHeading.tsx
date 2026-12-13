@@ -15,7 +15,7 @@ export default function SectionHeading({
   label,
   title,
   variant = "light",
-  titleSize = "2xl",
+  titleSize = "xl",
   className,
 }: SectionHeadingProps) {
   if (!label && !title) return null;
