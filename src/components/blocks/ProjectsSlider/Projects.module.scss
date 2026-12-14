@@ -8,7 +8,7 @@
 
 .gallery {
   width: 100%;
-  padding-block: 0 1rem;
+  padding-block: 5rem !important;
 
   &:not(:global(.swiper-initialized)) {
     opacity: 0;
@@ -68,19 +68,19 @@
 // Планшет: запас сверху (центр растёт вверх) и снизу (подпись центра
 // опускается). % считается от ширины блока, как и размер слайдов.
 // Боковой запас не нужен: соседи и так обрезаются краем контейнера.
-@media (min-width: 768px) {
+/* @media (min-width: 768px) {
   .gallery {
     padding-block: 4%;
   }
-}
+} */
 
 // Десктоп: квадратные картинки и запас со всех сторон
 // (крайние слайды сдвигаются наружу).
 @media (min-width: 1280px) {
-  .gallery {
+  /* .gallery {
     --pad: 4%;
     padding: var(--pad);
-  }
+  } */
 
   .image {
     aspect-ratio: 1 / 1;
