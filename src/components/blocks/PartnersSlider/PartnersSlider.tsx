@@ -1,10 +1,5 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import type { Swiper as SwiperType } from "swiper";
-import { Autoplay } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
 import SkeletonImage from "@/components/shared/SkeletonImage/SkeletonImage";
 import type { Partner } from "@/data/site";
 import styles from "./PartnersSlider.module.scss";
@@ -13,9 +8,8 @@ type PartnersSliderProps = {
   partners: Partner[];
 };
 
-const subscribeToNothing = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
+// Минимум логотипов в одной группе, чтобы лента всегда перекрывала контейнер
+const MIN_ITEMS_PER_GROUP = 8;
 
 function PartnerLogo({ name, logo }: Partner) {
   return (
@@ -34,73 +28,34 @@ function PartnerLogo({ name, logo }: Partner) {
 }
 
 export default function PartnersSlider({ partners }: PartnersSliderProps) {
-  const mounted = useSyncExternalStore(
-    subscribeToNothing,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
-  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  if (partners.length === 0) return null;
 
-  useEffect(() => {
-    if (!swiper) return;
+  const repeat = Math.ceil(MIN_ITEMS_PER_GROUP / partners.length);
+  const groupItems = Array.from({ length: repeat }, (_, r) =>
+    partners.map((partner) => ({ partner, key: `${partner.id}-${r}` })),
+  ).flat();
 
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const updateAutoplay = () => {
-      if (motionPreference.matches) {
-        swiper.autoplay.stop();
-      } else {
-        swiper.autoplay.start();
-      }
-    };
-
-    updateAutoplay();
-    motionPreference.addEventListener("change", updateAutoplay);
-
-    return () => {
-      motionPreference.removeEventListener("change", updateAutoplay);
-    };
-  }, [swiper]);
-
-  if (!mounted) {
-    return (
-      <div
-        className={styles.fallback}
-        role="region"
-        aria-label="Логотипы партнёров"
-      >
-        {partners.map((partner) => (
-          <div className={styles.fallback__item} key={partner.id}>
-            <PartnerLogo {...partner} />
+  return (
+    <div
+      className={styles.marquee}
+      role="region"
+      aria-label="Логотипы партнёров"
+    >
+      <div className={styles.track}>
+        {[0, 1].map((group) => (
+          <div
+            className={styles.group}
+            key={group}
+            aria-hidden={group === 1 ? true : undefined}
+          >
+            {groupItems.map(({ partner, key }) => (
+              <div className={styles.item} key={key}>
+                <PartnerLogo {...partner} />
+              </div>
+            ))}
           </div>
         ))}
       </div>
-    );
-  }
-
-  return (
-    <Swiper
-      className={styles.slider}
-      role="region"
-      aria-label="Логотипы партнёров"
-      modules={[Autoplay]}
-      autoplay={{
-        delay: 0,
-        disableOnInteraction: false,
-      }}
-      allowTouchMove={false}
-      loop
-      slidesPerView="auto"
-      spaceBetween={48}
-      speed={4500}
-      onSwiper={setSwiper}
-    >
-      {partners.map((partner) => (
-        <SwiperSlide key={partner.id} className={styles.slide}>
-          <PartnerLogo {...partner} />
-        </SwiperSlide>
-      ))}
-    </Swiper>
+    </div>
   );
 }

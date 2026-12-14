@@ -3,7 +3,6 @@ import styles from "./Hero.module.scss";
 import Container from "@/components/shared/Container/Container";
 import { siteConfig } from "@/config/site";
 import Image from "next/image";
-import { ROUTES } from "@/config/routes";
 import Button from "@/components/shared/Button/Button";
 
 export default function Hero() {

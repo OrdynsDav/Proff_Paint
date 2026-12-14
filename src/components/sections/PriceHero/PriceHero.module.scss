@@ -1,0 +1,38 @@
+.hero {
+  padding-block: 10rem $gap-xl;
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: $gap-sm-cq;
+
+    @include cq-up(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $gap-2xs-cq;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $gap-2xs-cq $gap-xs-cq;
+    width: 100%;
+    max-width: 40rem;
+
+    @include cq-up(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__picture {
+    overflow: hidden;
+    position: relative;
+    border-radius: $radius-md;
+  }
+}

@@ -4,6 +4,7 @@ import {
   amenityItems,
   heroLinks,
   navigationItems,
+  priceHeroLinks,
   projectItems,
 } from "@/data/site";
 
@@ -19,6 +20,17 @@ export const siteConfig = {
     title: "Proff Paint",
     subtitle: "Профессиональная покраска любой сложности",
     links: heroLinks,
+  },
+  priceHero: {
+    label: "Прайс лист",
+    title: "Цены на покраску и огнезащиту",
+    description: "Ориентировочная стоимость работ. Точную цену назовём после всех замеров",
+    links: priceHeroLinks,
+    image: {
+      src: "https://images.wallpaperscraft.ru/image/single/ulitsa_luzha_otrazhenie_139688_1280x720.jpg",
+      width: 1280,
+      height: 720
+    }
   },
   about: {
     label: "О нас",

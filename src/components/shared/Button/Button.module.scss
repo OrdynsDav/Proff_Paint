@@ -85,12 +85,13 @@ $radii: (
 
   .button[data-variant="outline"] {
     background-color: transparent;
-    border-color: $color-primary;
+    border-color: $color-text-on-light;
     color: $color-text-on-light;
 
     @include hover-focus {
       background-color: $color-primary;
       color: $color-text-on-primary;
+      border-color: transparent;
     }
   }
 

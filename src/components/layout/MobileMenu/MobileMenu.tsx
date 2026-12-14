@@ -7,6 +7,7 @@ import Text from "@/components/shared/Text/Text";
 import styles from "./MobileMenu.module.scss";
 import BurgerMenu from "@/components/icons/BurgerMenu";
 import CloseIcon from "@/components/icons/CloseIcon";
+import { ROUTES } from "@/config/routes";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -76,6 +77,9 @@ export default function MobileMenu() {
                 href={href}
                 onClick={() => setIsOpen(false)}
                 tabIndex={isOpen ? 0 : -1}
+                transitionTypes={[
+                  href === ROUTES.home ? "nav-back" : "nav-forward",
+                ]}
               >
                 <Text size="xl" variant="paper" weight="medium">
                   {label}

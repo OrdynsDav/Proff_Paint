@@ -11,6 +11,11 @@
   // эффект набирает силу на первых 12rem прокрутки
   animation-range: 0 12rem;
 
+  &Dark {
+    background-color: $color-dark;
+    animation: none;
+  }
+
   &__wrapper {
     display: flex;
     align-items: center;

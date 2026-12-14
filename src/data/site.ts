@@ -12,6 +12,11 @@ export const heroLinks: HeroLink[] = [
   { variant: "light", title: "Связаться с нами", href: "#footer" },
 ];
 
+export const priceHeroLinks: HeroLink[] = [
+  { title: "Рассчитать стоимость", href: "#footer" },
+  { variant: "outline", title: "Скачать прайс", href: "#footer" },
+];
+
 export const navigationItems = [
   { label: "Главная", href: ROUTES.home },
   { label: "Галерея", href: ROUTES.gallery },

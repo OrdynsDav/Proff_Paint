@@ -1,34 +1,29 @@
-.slider {
-  width: 100%;
-  padding-block: 0.5rem;
-
-  &:not(:global(.swiper-initialized)) {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  :global(.swiper-wrapper) {
-    align-items: center;
-    transition-timing-function: linear !important;
-  }
-}
-
-.fallback {
-  display: flex;
-  gap: 3rem;
+.marquee {
   width: 100%;
   overflow: hidden;
   padding-block: 0.5rem;
-
-  &__item {
-    flex: 0 0 10rem;
-  }
 }
 
-.slide {
+.track {
   display: flex;
+  width: max-content;
+  animation: partners-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+// Две одинаковые группы: сдвиг на -50% даёт бесшовный цикл.
+// padding-right вместо gap, чтобы стык групп был такой же, как между логотипами.
+.group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.item {
+  display: flex;
+  flex: 0 0 10rem;
   width: 10rem;
-  height: auto;
   align-items: center;
   justify-content: center;
 }
@@ -44,8 +39,14 @@
   object-fit: contain;
 }
 
+@keyframes partners-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @include reduced-motion {
-  .slider :global(.swiper-wrapper) {
-    transition-duration: 0ms !important;
+  .track {
+    animation: none;
   }
 }

@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import Text from "@/components/shared/Text/Text";
 import styles from "./page.module.scss";
@@ -24,29 +25,41 @@ export default function TypographyPage() {
   if (process.env.NODE_ENV === "production") notFound();
 
   return (
-    <main className={styles.page}>
-      <Text as="h1" size="3xl" weight="bold" leading="tight">
-        Typography
-      </Text>
+    <ViewTransition
+      enter={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+      exit={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+    >
+      <main className={styles.page}>
+        <Text as="h1" size="3xl" weight="bold" leading="tight">
+          Typography
+        </Text>
 
-      {/* 1. Размер × fluid */}
-      {fluids.map((fluid) => (
-        <section key={String(fluid)} className={`${styles.section} ${styles.cq}`}>
-          <Text as="h2" size="xl" weight="semibold">
-            Размеры, fluid = {String(fluid)}
-          </Text>
-          {sizes.map((size) => (
-            <div key={size} className={styles.row}>
-              <Text size="xs" fluid={false} variant="muted">
-                {size}
-              </Text>
-              <Text size={size} fluid={fluid}>
-                {sample}
-              </Text>
-            </div>
-          ))}
-        </section>
-      ))}
+        {/* 1. Размер × fluid */}
+        {fluids.map((fluid) => (
+          <section key={String(fluid)} className={`${styles.section} ${styles.cq}`}>
+            <Text as="h2" size="xl" weight="semibold">
+              Размеры, fluid = {String(fluid)}
+            </Text>
+            {sizes.map((size) => (
+              <div key={size} className={styles.row}>
+                <Text size="xs" fluid={false} variant="muted">
+                  {size}
+                </Text>
+                <Text size={size} fluid={fluid}>
+                  {sample}
+                </Text>
+              </div>
+            ))}
+          </section>
+        ))}
 
       {/* 2. Размер × жирность */}
       <section className={styles.section}>
@@ -112,6 +125,7 @@ export default function TypographyPage() {
           ))}
         </div>
       </section>
-    </main>
+      </main>
+    </ViewTransition>
   );
 }

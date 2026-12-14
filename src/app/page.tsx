@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import About from "@/components/sections/About/About";
 import Amenities from "@/components/sections/Amenities/Amenities";
 import Hero from "@/components/sections/Hero/Hero";
@@ -7,13 +8,26 @@ import Projects from "@/components/sections/Projects/Projects";
 
 export default function Home() {
   return (
-    <div className={"home"}>
-      <Hero />
-      <About />
-      <Amenities />
-      <HowWeWork />
-      <Partners />
-      <Projects />
-    </div>
+    <ViewTransition
+      enter={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+      exit={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+    >
+      <div className={"home"}>
+        <Hero />
+        <About />
+        <Amenities />
+        <HowWeWork />
+        <Partners />
+        <Projects />
+      </div>
+    </ViewTransition>
   );
 }
