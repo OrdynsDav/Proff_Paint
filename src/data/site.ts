@@ -4,7 +4,7 @@ import { ROUTES } from "@/config/routes";
 export type HeroLink = {
   variant?: ButtonVariant;
   title: string;
-  href: string;
+  href?: string;
 };
 
 export const heroLinks: HeroLink[] = [
@@ -14,7 +14,7 @@ export const heroLinks: HeroLink[] = [
 
 export const priceHeroLinks: HeroLink[] = [
   { title: "Рассчитать стоимость", href: "#footer" },
-  { variant: "outline", title: "Скачать прайс", href: "#footer" },
+  { variant: "outline", title: "Скачать прайс" },
 ];
 
 export const navigationItems = [
@@ -27,49 +27,44 @@ export const navigationItems = [
 export const aboutItems = [
   {
     id: "office",
-    src: "https://images.wallpaperscraft.ru/image/single/ulitsa_luzha_otrazhenie_139688_1280x720.jpg",
+    src: "/about/about-1.png",
     alt: "Офис в центре города",
   },
   {
     id: "business-center",
-    src: "https://images.wallpaperscraft.ru/image/single/mototsiklist_mototsikl_vertolety_122019_1280x720.jpg",
+    src: "/about/about-2.png",
     alt: "Бизнес-центр «Премиум»",
   },
   {
     id: "parking",
-    src: "https://images.wallpaperscraft.ru/image/single/avtomobil_neon_chelovek_137624_1280x720.jpg",
+    src: "/about/about-3.png",
     alt: "Паркинг на 500 мест",
   },
 ];
 
 export const amenityItems = [
   {
-    image:
-      "https://images.wallpaperscraft.ru/image/single/mashina_sportkar_neon_157154_1280x720.jpg",
+    image: "/amenity/amenity-1.png",
     title: "Покраска паркингов",
     description: "Обновляем паркинги быстро и качественно",
   },
   {
-    image:
-      "https://images.wallpaperscraft.ru/image/single/origami_samolet_art_128345_1280x720.jpg",
+    image: "/amenity/amenity-2.png",
     title: "Огнезащита конструкций",
     description: "Повышаем пожарную безопасность",
   },
   {
-    image:
-      "https://images.wallpaperscraft.ru/image/single/gologramma_shema_scifi_139294_1280x720.jpg",
+    image: "/amenity/amenity-3.png",
     title: "Покраска жилых зданий",
     description: "Делаем дома красивее и долговечнее",
   },
   {
-    image:
-      "https://images.wallpaperscraft.ru/image/single/fotoapparat_fotograf_ruki_124259_1280x720.jpg",
+    image: "/amenity/amenity-4.png",
     title: "Покраска коммерческих объектов",
     description: "Обновляем бизнес-пространства",
   },
   {
-    image:
-      "https://images.wallpaperscraft.ru/image/single/svet_neon_nadpis_134108_1280x720.jpg",
+    image: "/amenity/amenity-5.png",
     title: "Внутренние и наружные работы",
     description: "Выполняем работы любой сложности",
   },
@@ -78,33 +73,33 @@ export const amenityItems = [
 export const projectItems = [
   {
     id: "office",
-    src: "https://images.wallpaperscraft.ru/image/single/para_zvezdnoe_nebo_art_123338_1280x720.jpg",
+    src: "/projects/project-1.png",
     alt: "Просторный офис с рабочими столами и панорамными окнами",
-    title: "Офис в центре города",
+    title: "Паркинг Moscow Towers",
   },
   {
     id: "business-center",
-    src: "https://images.wallpaperscraft.ru/image/single/mashina_sportkar_krasnyj_148269_1280x720.jpg",
+    src: "/projects/project-2.png",
     alt: "Холл бизнес-центра с деревянной отделкой и зоной отдыха",
-    title: "Бизнес-центр «Премиум»",
+    title: "Паркинг ЖК high life",
   },
   {
     id: "parking",
-    src: "https://images.wallpaperscraft.ru/image/single/poezd_zheleznaia_doroga_most_122067_1280x720.jpg",
+    src: "/projects/project-3.png",
     alt: "Подземный паркинг с окрашенными колоннами и разметкой",
-    title: "Паркинг на 500 мест",
+    title: "Огнезащита Слава 4",
   },
   {
     id: "mall",
-    src: "https://images.wallpaperscraft.ru/image/single/paraplan_parashiut_more_126057_1280x720.jpg",
+    src: "/projects/project-4.png",
     alt: "Галерея торгового центра с витринами магазинов",
-    title: "Торговый центр «Галерея»",
+    title: "Паркинг ЖК остров",
   },
   {
     id: "warehouse",
-    src: "https://images.wallpaperscraft.ru/image/single/doroga_razmetka_pasmurno_124093_1280x720.jpg",
+    src: "/projects/project-5.png",
     alt: "Складской комплекс со стеллажами и погрузчиком",
-    title: "Складской комплекс в Подмосковье",
+    title: "Паркинг ЖК famous",
   },
 ];
 

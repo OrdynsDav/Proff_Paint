@@ -24,6 +24,7 @@
     gap: $gap-2xs-cq $gap-xs-cq;
     width: 100%;
     max-width: 40rem;
+    margin-top: 1rem;
 
     @include cq-up(md) {
       grid-template-columns: repeat(2, 1fr);

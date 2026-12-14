@@ -30,7 +30,7 @@ $radii: (
     align-items: center;
     justify-content: center;
     gap: $gap-2xs;
-    border: 2px solid transparent;
+    outline: 0.03125rem solid transparent;
     font-family: inherit;
     font-weight: $font-weight-semibold;
     line-height: $leading-tight;
@@ -39,7 +39,7 @@ $radii: (
     cursor: pointer;
     transition:
       background-color 0.2s,
-      border-color 0.2s,
+      outline-color 0.2s,
       color 0.2s;
 
     &:active {
@@ -85,13 +85,13 @@ $radii: (
 
   .button[data-variant="outline"] {
     background-color: transparent;
-    border-color: $color-text-on-light;
+    outline-color: $color-text-on-light;
     color: $color-text-on-light;
 
     @include hover-focus {
       background-color: $color-primary;
       color: $color-text-on-primary;
-      border-color: transparent;
+      outline-color: transparent;
     }
   }
 
