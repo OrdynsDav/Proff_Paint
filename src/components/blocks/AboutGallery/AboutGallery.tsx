@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import type { Swiper as SwiperType } from "swiper";
+import { useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { EffectCoverflow } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
@@ -31,10 +31,51 @@ function fillSlides(images: GalleryImage[]) {
 
 export default function AboutGallery({ images, className }: AboutGalleryProps) {
   const items = fillSlides(images);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const swiperRef = useRef<SwiperType | null>(null);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    let deltaX = 0;
+    let gestureHandled = false;
+    let resetTimer: number | undefined;
+
+    const resetGesture = () => {
+      deltaX = 0;
+      gestureHandled = false;
+      resetTimer = undefined;
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+
+      event.preventDefault();
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(resetGesture, 180);
+
+      if (gestureHandled) return;
+      deltaX += event.deltaX;
+      if (Math.abs(deltaX) < 30) return;
+
+      gestureHandled = true;
+      const swiper = swiperRef.current;
+      if (!swiper || swiper.destroyed || swiper.animating) return;
+
+      if (deltaX > 0) swiper.slideNext();
+      else swiper.slidePrev();
+    };
+
+    root.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      root.removeEventListener("wheel", handleWheel);
+      window.clearTimeout(resetTimer);
+    };
+  }, []);
+
   return (
-    <div className={cn(styles.root, className)}>
+    <div ref={rootRef} className={cn(styles.root, className)}>
       <Swiper
         className={styles.gallery}
         aria-label="Примеры наших работ"
