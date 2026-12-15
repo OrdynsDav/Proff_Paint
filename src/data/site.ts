@@ -128,3 +128,79 @@ export const partners: Partner[] = [
   { id: "magisso", name: "Magisso", logo: "/brands/brand-Magisso.png" },
   { id: "witra", name: "Witra", logo: "/brands/brand-witra.png" },
 ];
+
+
+export type PriceRow = {
+  /** Вид работ */
+  title: string
+  /** Единица измерения, по умолчанию «м²» */
+  unit?: string
+  /** Цена «от», в рублях */
+  price: number
+}
+
+export type PriceCategory = {
+  id: string
+  /** Текст на кнопке-вкладке */
+  label: string
+  rows: PriceRow[]
+}
+
+// Цены условные, замените на реальные
+export const priceCategories: PriceCategory[] = [
+  {
+    id: 'parking',
+    label: 'Покраска паркингов',
+    rows: [
+      { title: 'Покраска разметки парковочных мест', price: 180 },
+      { title: 'Покраска бетонного пола безвоздушным методом', price: 320 },
+      { title: 'Покраска стен и колонн', price: 250 },
+      { title: 'Нанесение защитного покрытия', price: 410 },
+      { title: 'Подготовка поверхности', price: 150 },
+      { title: 'Покраска въездных групп и ограждений', price: 380 },
+    ],
+  },
+  {
+    id: 'fireproof',
+    label: 'Огнезащита конструкций',
+    rows: [
+      { title: 'Огнезащита металлоконструкций краской', price: 290 },
+      { title: 'Огнезащита бетонных конструкций', price: 340 },
+      { title: 'Обработка кровельных элементов', price: 310 },
+      { title: 'Нанесение огнезащитных составов', price: 360 },
+      { title: 'Подготовка и грунтование', price: 140 },
+    ],
+  },
+  {
+    id: 'residential',
+    label: 'Покраска жилых зданий',
+    rows: [
+      { title: 'Покраска фасадов', price: 270 },
+      { title: 'Покраска подъездов', price: 230 },
+      { title: 'Покраска балконов и лоджий', price: 300 },
+      { title: 'Покраска цоколей', price: 260 },
+      { title: 'Подготовка поверхности', price: 130 },
+    ],
+  },
+  {
+    id: 'commercial',
+    label: 'Покраска коммерческих объектов',
+    rows: [
+      { title: 'Покраска торговых залов', price: 240 },
+      { title: 'Покраска складских помещений', price: 210 },
+      { title: 'Покраска офисных пространств', price: 220 },
+      { title: 'Покраска фасадов бизнес-центров', price: 330 },
+      { title: 'Подготовка поверхности', price: 140 },
+    ],
+  },
+  {
+    id: 'works',
+    label: 'Внутренние и наружные работы',
+    rows: [
+      { title: 'Внутренняя покраска стен и потолков', price: 200 },
+      { title: 'Наружная покраска металлических конструкций', price: 310 },
+      { title: 'Покраска ограждений и заборов', price: 190 },
+      { title: 'Работы на высоте с оборудованием', price: 450 },
+    ],
+  },
+]

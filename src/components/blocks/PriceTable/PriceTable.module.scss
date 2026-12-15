@@ -1,0 +1,139 @@
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: $gap-md-cq;
+}
+
+// ——— Вкладки (стили кнопок даёт Button) ———
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-2xs-cq;
+
+  @include cq-down("sm") {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-block: 0.5rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.tab {
+  @include cq-down("sm") {
+    flex: none;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+}
+
+// ——— Карточка и таблица ———
+.card {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: $color-text-on-light;
+
+  th {
+    padding: $gap-xs-cq $gap-md-cq;
+    background: color-mix(in srgb, #{$color-dark} 4%, #{$color-white});
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  td {
+    padding: $gap-sm-cq $gap-md-cq;
+    border-top: 1px solid $color-border;
+  }
+
+  th:last-child,
+  td:last-child {
+    text-align: right;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 8rem;
+  }
+}
+
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.price {
+  white-space: nowrap;
+}
+
+// ——— Узкий контейнер: строки превращаются в карточки ———
+@include cq-down("sm") {
+  .table {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    &,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: $gap-3xs-cq $gap-sm-cq;
+      padding: $gap-xs-cq $gap-sm-cq;
+      border-top: 1px solid $color-border;
+
+      &:first-child {
+        border-top: 0;
+      }
+    }
+
+    td {
+      padding: 0;
+      border: 0;
+      width: auto;
+      text-align: left;
+    }
+
+    td:first-child {
+      grid-column: 1 / -1;
+    }
+
+    td:nth-child(2) {
+      align-self: center;
+
+      &::before {
+        content: "за 1 ";
+        font-size: $text-sm-cq;
+        color: $color-text-muted;
+      }
+    }
+
+    td:last-child {
+      text-align: right;
+    }
+  }
+}

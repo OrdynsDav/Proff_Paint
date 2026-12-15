@@ -1,5 +1,7 @@
 import { ViewTransition } from "react";
 import PriceHero from "@/components/sections/PriceHero/PriceHero";
+import PriceList from "@/components/sections/PriceList/PriceList";
+import PriceFactors from "@/components/sections/PriceFactors/PriceFactors";
 
 export default function Price() {
   return (
@@ -17,6 +19,8 @@ export default function Price() {
     >
       <div>
         <PriceHero />
+        <PriceList />
+        <PriceFactors />
       </div>
     </ViewTransition>
   );

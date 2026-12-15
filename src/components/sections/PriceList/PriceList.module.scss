@@ -1,0 +1,18 @@
+.price {
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $gap-xs-cq;
+  }
+
+  &__title {
+    width: 100%;
+
+    @include cq-up(md) {
+      text-align: right;
+      max-width: 25rem;
+    }
+  }
+}
