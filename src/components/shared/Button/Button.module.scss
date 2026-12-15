@@ -1,3 +1,5 @@
+@use "sass:list";
+
 $sizes: (
   "sm": (
     $text-sm,
@@ -61,8 +63,8 @@ $radii: (
   // размеры
   @each $name, $s in $sizes {
     .button[data-size="#{$name}"] {
-      font-size: nth($s, 1);
-      padding: nth($s, 2) nth($s, 3);
+      font-size: list.nth($s, 1);
+      padding: list.nth($s, 2) list.nth($s, 3);
     }
   }
 

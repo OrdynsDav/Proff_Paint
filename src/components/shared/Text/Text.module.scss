@@ -1,5 +1,6 @@
 @use "@/styles/variables" as *;
 @use "@/styles/sizes" as *;
+@use "sass:list";
 
 // размер: (фиксированный, vw, cqi)
 $sizes: (
@@ -71,13 +72,13 @@ $variants: (
   // порядок важен: сначала фиксированный размер, потом fluid
   @each $name, $s in $sizes {
     .text[data-size="#{$name}"] {
-      font-size: nth($s, 1);
+      font-size: list.nth($s, 1);
 
       &[data-fluid="vw"] {
-        font-size: nth($s, 2);
+        font-size: list.nth($s, 2);
       }
       &[data-fluid="cqi"] {
-        font-size: nth($s, 3);
+        font-size: list.nth($s, 3);
       }
     }
   }

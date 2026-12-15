@@ -1,3 +1,4 @@
+import type { GalleryItem } from "@/components/blocks/GalleryBrowser/types";
 import type { ButtonVariant } from "@/components/shared/Button/Button";
 import { ROUTES } from "@/config/routes";
 
@@ -274,7 +275,7 @@ export const galleryCategories = [
   { id: "works", label: "Внутренние и наружные" },
 ];
 
-export const galleryItems = [
+export const galleryItems: GalleryItem[] = [
   {
     type: "video",
     src: "https://images.wallpaperscraft.ru/image/single/chelovek_konstruktsiia_arhitektura_141497_1920x1080.jpg", // постер, он же превью в сетке
