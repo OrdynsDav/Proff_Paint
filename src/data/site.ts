@@ -26,7 +26,6 @@ export const navigationItems = [
   { label: "Главная", href: ROUTES.home },
   { label: "Галерея", href: ROUTES.gallery },
   { label: "Прайс лист", href: ROUTES.price },
-  { label: "Проекты", href: ROUTES.projects },
 ];
 
 export const aboutItems = [
