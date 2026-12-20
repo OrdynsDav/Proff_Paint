@@ -22,7 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (репозиторий в формате sha256)
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}"
+          git fetch --depth=1 origin "$SHA"
+          git checkout --detach FETCH_HEAD
       - uses: pnpm/action-setup@v4 # версия берётся из "packageManager" в package.json
       - uses: actions/setup-node@v4
         with:
@@ -37,7 +44,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (репозиторий в формате sha256)
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}"
+          git fetch --depth=1 origin "$SHA"
+          git checkout --detach FETCH_HEAD
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -72,7 +86,14 @@ jobs:
       group: production-deploy
       cancel-in-progress: false # два деплоя никогда не идут одновременно
     steps:
-      - uses: actions/checkout@v4 # нужен только scripts/deploy-remote.sh
+      - name: Checkout (репозиторий в формате sha256)
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}"
+          git fetch --depth=1 origin "$SHA"
+          git checkout --detach FETCH_HEAD
       - uses: actions/download-artifact@v4
         with:
           name: release

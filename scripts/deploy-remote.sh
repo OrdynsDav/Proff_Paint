@@ -9,8 +9,8 @@ export NVM_DIR="$HOME/.nvm"
 
 set -Eeuo pipefail
 
-SHA="${1:?usage: deploy-remote.sh <40-hex sha>}"
-[[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "bad sha"; exit 2; }
+SHA="${1:?usage: deploy-remote.sh <sha: 40 или 64 hex>}"
+[[ "$SHA" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]] || { echo "bad sha"; exit 2; }
 
 APP="$HOME/proff-paint"                 # симлинк на текущий релиз
 BASE="$HOME/proff-paint-releases"       # все релизы
