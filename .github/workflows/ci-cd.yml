@@ -1,0 +1,110 @@
+name: CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: "26" # держите в соответствии с версией Node на сервере (node -v)
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # версия берётся из "packageManager" в package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm exec tsc --noEmit
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      # Архив собирается только для main: именно он, а не пересобранный на сервере код, уходит в прод
+      - name: Pack release
+        if: github.event_name == 'push'
+        run: tar czf release.tgz --exclude=node_modules --exclude=.git --exclude=.github --exclude=release.tgz .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: release
+          path: release.tgz
+          retention-days: 7
+
+  deploy:
+    name: deploy
+    # только после зелёных check и build, только для push в main (не для PR и не для форков)
+    needs: [check, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://proff-paint.ru
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false # два деплоя никогда не идут одновременно
+    steps:
+      - uses: actions/checkout@v4 # нужен только scripts/deploy-remote.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+
+      - name: Prepare SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload and deploy
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          scp $SSH_OPTS release.tgz "$USER@$HOST:incoming/${GITHUB_SHA}.tgz"
+          ssh $SSH_OPTS "$USER@$HOST" "bash -s -- ${GITHUB_SHA}" < scripts/deploy-remote.sh
+
+      - name: Check production from outside
+        run: |
+          for i in $(seq 1 10); do
+            curl -fsS -o /dev/null --max-time 10 https://proff-paint.ru/ && exit 0
+            sleep 3
+          done
+          echo "::error::proff-paint.ru не отвечает после деплоя"
+          exit 1
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
