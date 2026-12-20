@@ -1,0 +1,10 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $color-white;
+}
+
+.main {
+  flex: 1;
+}

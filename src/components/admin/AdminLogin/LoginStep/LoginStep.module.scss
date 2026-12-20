@@ -1,0 +1,25 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-md;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-2xs;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm;
+}
+
+.error {
+  padding: $gap-xs $gap-sm;
+  border: 1px solid $color-error;
+  border-radius: $radius-md;
+  background: rgba($color-error, 0.06);
+  color: $color-error;
+}
