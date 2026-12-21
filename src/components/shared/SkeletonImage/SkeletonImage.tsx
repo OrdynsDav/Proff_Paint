@@ -40,7 +40,6 @@ export default function SkeletonImage({
           setStatus("error");
           onError?.(event);
         }}
-        loading="lazy"
       />
     </div>
   );
