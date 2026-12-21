@@ -17,6 +17,7 @@ export default function Footer() {
               className={styles.footer__img}
               src={bg}
               alt="Фоновое изображение подвала Proff Paint"
+              loading="lazy"
               width={bgWidth}
               height={bgHeight}
             />

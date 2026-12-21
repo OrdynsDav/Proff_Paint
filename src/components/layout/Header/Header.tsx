@@ -11,9 +11,12 @@ import MobileMenu from "../MobileMenu/MobileMenu";
 import { usePathname } from "next/navigation";
 import { cn } from "@/helpers/cn";
 
-export default function Header() {
+export default function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   const isDark = pathname !== ROUTES.home;
+  const navItems = isAdmin
+    ? [...siteConfig.nav, { label: "Админка", href: ROUTES.admin }]
+    : siteConfig.nav;
 
   return (
     <header
@@ -31,7 +34,7 @@ export default function Header() {
           </Link>
           <nav className={styles.headerNav}>
             <ul className={styles.headerNav__list}>
-              {siteConfig.nav.map(({ label, href }) => {
+              {navItems.map(({ label, href }) => {
                 return (
                   <li key={label}>
                     <Link
@@ -55,7 +58,7 @@ export default function Header() {
               })}
             </ul>
           </nav>
-          <MobileMenu />
+          <MobileMenu isAdmin={isAdmin} />
         </div>
       </Container>
     </header>

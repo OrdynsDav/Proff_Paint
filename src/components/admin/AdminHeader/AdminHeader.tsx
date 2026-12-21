@@ -4,12 +4,13 @@ import Container from "@/components/shared/Container/Container";
 import Text from "@/components/shared/Text/Text";
 import styles from "./AdminHeader.module.scss";
 import ArrowLeft from "@/components/icons/ArrowLeft";
+import { ROUTES } from "@/config/routes";
 
 export default function AdminHeader() {
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
-        <Button as="a" href="/" variant="light" size="sm">
+        <Button href={ROUTES.home} variant="light" size="sm">
           <ArrowLeft /> На главную
         </Button>
         <Text as="span" weight="semibold" variant="inverted">
