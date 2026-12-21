@@ -22,3 +22,16 @@ export function mailErrorMessage(error: unknown): string {
   if (process.env.NODE_ENV === "production") return ADMIN_MESSAGES.mailFailed;
   return DEV_HINTS[getCode(error)] ?? ADMIN_MESSAGES.mailFailed;
 }
+
+export function describeMailError(error: unknown) {
+  const e = (
+    typeof error === "object" && error !== null ? error : {}
+  ) as Record<string, unknown>;
+
+  return {
+    code: e.code,
+    command: e.command,
+    responseCode: e.responseCode,
+    message: error instanceof Error ? error.message : String(error),
+  };
+}

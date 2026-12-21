@@ -20,7 +20,7 @@ export default function CodeStep({ maskedEmail, onRestart }: CodeStepProps) {
   const [state, formAction] = useActionState(verifyCodeAction, initialState);
 
   const handleBack = () => {
-    void cancelLoginAction();
+    cancelLoginAction().catch(() => {});
     onRestart();
   };
 
