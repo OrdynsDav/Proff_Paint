@@ -7,7 +7,10 @@ export const fail = (
   extra?: Omit<AdminActionState, "ok" | "error">,
 ): AdminActionState => ({ error, ...extra });
 
-export const failField = (field: string, message: string): AdminActionState => ({
+export const failField = (
+  field: string,
+  message: string,
+): AdminActionState => ({
   fieldErrors: { [field]: message },
 });
 

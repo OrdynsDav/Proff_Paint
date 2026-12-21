@@ -1,38 +1,38 @@
 .root {
-    container-type: inline-size;
+  container-type: inline-size;
 }
 
 .list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: $gap-sm-cq;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap-sm-cq;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-    @include cq-up("sm") {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  @include cq-up("sm") {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    @include cq-up("lg") {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  @include cq-up("lg") {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .card {
-    display: grid;
-    align-content: start;
-    gap: $gap-2xs-cq;
-    padding: $gap-md-cq;
-    background: $color-white;
-    border: 1px solid $color-border;
-    border-radius: $radius-md;
+  display: grid;
+  align-content: start;
+  gap: $gap-2xs-cq;
+  padding: $gap-md-cq;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
 }
 
 .accent {
-    width: 2.5rem;
-    height: 0.25rem;
-    margin-bottom: $gap-xs-cq;
-    border-radius: $radius-sm;
-    background: $color-primary;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin-bottom: $gap-xs-cq;
+  border-radius: $radius-sm;
+  background: $color-primary;
 }

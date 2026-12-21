@@ -6,7 +6,8 @@ import { t } from "@/lib/typograf";
 
 export type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
 type Weight = "normal" | "medium" | "semibold" | "bold";
-type Variant = "default" | "muted" | "accent" | "inverted" | "onPrimary" | "paper";
+type Variant =
+  "default" | "muted" | "accent" | "inverted" | "onPrimary" | "paper";
 type Leading = "tight" | "normal" | "relaxed";
 type Fluid = "vw" | "cqi" | false;
 

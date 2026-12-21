@@ -1,87 +1,87 @@
 .root {
-    container-type: inline-size;
+  container-type: inline-size;
 }
 
 .grid {
-    display: grid;
-    gap: $gap-md-cq;
+  display: grid;
+  gap: $gap-md-cq;
 
-    @include cq-up("lg") {
-        grid-template-columns: 1fr 1.5fr;
-        gap: $gap-xl-cq;
-        align-items: start;
-    }
+  @include cq-up("lg") {
+    grid-template-columns: 1fr 1.5fr;
+    gap: $gap-xl-cq;
+    align-items: start;
+  }
 }
 
 .heading {
-    display: flex;
-    flex-direction: column;
-    gap: $gap-sm-cq;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm-cq;
 }
 
 .lead {
-    max-width: 24rem;
+  max-width: 24rem;
 }
 
 .item {
-    border-bottom: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
 
-    &:first-child {
-        border-top: 1px solid $color-border;
-    }
+  &:first-child {
+    border-top: 1px solid $color-border;
+  }
 }
 
 .question {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $gap-sm-cq;
-    padding-block: $gap-sm-cq;
-    cursor: pointer;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap-sm-cq;
+  padding-block: $gap-sm-cq;
+  cursor: pointer;
+  list-style: none;
 
-    &::-webkit-details-marker {
-        display: none;
-    }
+  &::-webkit-details-marker {
+    display: none;
+  }
 
+  &::after {
+    content: "+";
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $radius-md;
+    background: $color-primary;
+    color: $color-text-on-primary;
+    font-size: $text-lg-cq;
+    line-height: 1;
+    transition: background-color 0.2s;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  @include hover {
     &::after {
-        content: "+";
-        display: grid;
-        flex: none;
-        place-items: center;
-        width: 2.5rem;
-        height: 2.5rem;
-        border-radius: $radius-md;
-        background: $color-primary;
-        color: $color-text-on-primary;
-        font-size: $text-lg-cq;
-        line-height: 1;
-        transition: background-color 0.2s;
+      background: $color-primary-hover;
     }
+  }
 
-    &:focus-visible {
-        outline: 3px solid $color-primary;
-        outline-offset: 2px;
+  @include reduced-motion {
+    &::after {
+      transition: none;
     }
-
-    @include hover {
-        &::after {
-            background: $color-primary-hover;
-        }
-    }
-
-    @include reduced-motion {
-        &::after {
-            transition: none;
-        }
-    }
+  }
 }
 
 .item[open] > .question::after {
-    content: "−";
+  content: "−";
 }
 
 .answer {
-    max-width: 40rem;
-    padding-bottom: $gap-sm-cq;
+  max-width: 40rem;
+  padding-bottom: $gap-sm-cq;
 }

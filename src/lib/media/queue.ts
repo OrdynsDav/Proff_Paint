@@ -10,7 +10,10 @@ type State = {
 
 // очередь в памяти процесса: у вас один процесс pm2
 const store = globalThis as typeof globalThis & { mediaQueue?: State };
-const state = (store.mediaQueue ??= { jobs: new Map(), tail: Promise.resolve() });
+const state = (store.mediaQueue ??= {
+  jobs: new Map(),
+  tail: Promise.resolve(),
+});
 
 export function enqueueConversion(key: string) {
   const status = state.jobs.get(key);

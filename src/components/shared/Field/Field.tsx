@@ -26,7 +26,13 @@ export default function Field({
 
   return (
     <div className={cn(styles.field, wrapperClassName)}>
-      <Text as="label" htmlFor={id} size="sm" weight="medium" className={styles.label}>
+      <Text
+        as="label"
+        htmlFor={id}
+        size="sm"
+        weight="medium"
+        className={styles.label}
+      >
         {label}
       </Text>
       <input

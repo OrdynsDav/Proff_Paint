@@ -2,7 +2,10 @@
 
 import { fail, failField, parseForm } from "@/lib/admin/auth/action-result";
 import { HOUR_MS, RATE_LIMIT_WINDOW_MS } from "@/lib/admin/auth/constants";
-import { describeMailError, mailErrorMessage } from "@/lib/admin/auth/mail-error";
+import {
+  describeMailError,
+  mailErrorMessage,
+} from "@/lib/admin/auth/mail-error";
 import { ADMIN_MESSAGES } from "@/lib/admin/auth/messages";
 import { createChallenge, storeChallenge } from "@/lib/admin/challenge";
 import { safeEqual } from "@/lib/admin/crypto";
@@ -50,7 +53,10 @@ export async function requestCodeAction(
   try {
     await sendLoginCode(challenge.code);
   } catch (error) {
-    console.error("[admin] не удалось отправить письмо", describeMailError(error));
+    console.error(
+      "[admin] не удалось отправить письмо",
+      describeMailError(error),
+    );
     return fail(mailErrorMessage(error));
   }
 

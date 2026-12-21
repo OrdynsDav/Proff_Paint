@@ -39,7 +39,7 @@ export default function Hero() {
               </Text>
             </div>
             <div className={styles.hero__actions}>
-              {links.map(({variant, title, href}) => {
+              {links.map(({ variant, title, href }) => {
                 return (
                   <Button key={href} href={href} rounded="sm" variant={variant}>
                     <Text>{title}</Text>

@@ -31,7 +31,7 @@ export default function GalleryHero() {
               })}
             </div>
           </div>
-          <AboutGallery images={items}/>
+          <AboutGallery images={items} />
         </div>
       </Container>
     </section>

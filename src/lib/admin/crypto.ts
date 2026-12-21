@@ -30,8 +30,12 @@ export function decodeToken<T extends { exp: number }>(
   if (!safeEqual(signature, hmac(body, secret))) return null;
 
   try {
-    const payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as T;
-    return typeof payload.exp === "number" && payload.exp > Date.now() ? payload : null;
+    const payload = JSON.parse(
+      Buffer.from(body, "base64url").toString("utf8"),
+    ) as T;
+    return typeof payload.exp === "number" && payload.exp > Date.now()
+      ? payload
+      : null;
   } catch {
     return null;
   }

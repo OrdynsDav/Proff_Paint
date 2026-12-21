@@ -1,7 +1,7 @@
 export type GalleryCategory = {
-    id: string
-    label: string
-}
+  id: string;
+  label: string;
+};
 
 type GalleryBase = {
   src: string; // фото или постер видео
@@ -13,5 +13,4 @@ type GalleryBase = {
 
 export type GalleryItem =
   | (GalleryBase & { type?: "image" })
-  | (GalleryBase & { type: "video"; videoSrc: string; videoWebm?: string })
-
+  | (GalleryBase & { type: "video"; videoSrc: string; videoWebm?: string });

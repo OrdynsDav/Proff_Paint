@@ -7,7 +7,11 @@ async function AdminGate({ children }: { children: ReactNode }) {
   return <AdminShell>{children}</AdminShell>;
 }
 
-export default function AdminPanelLayout({ children }: { children: ReactNode }) {
+export default function AdminPanelLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <Suspense fallback={null}>
       <AdminGate>{children}</AdminGate>

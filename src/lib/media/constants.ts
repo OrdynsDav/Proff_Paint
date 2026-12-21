@@ -15,8 +15,20 @@ export const PREFIX = {
 
 // расширения на случай, когда браузер не определил тип файла
 export const VIDEO_EXTENSIONS = [
-  "mp4", "mov", "mkv", "avi", "webm", "m4v", "wmv",
-  "flv", "mpg", "mpeg", "3gp", "mts", "m2ts", "ogv",
+  "mp4",
+  "mov",
+  "mkv",
+  "avi",
+  "webm",
+  "m4v",
+  "wmv",
+  "flv",
+  "mpg",
+  "mpeg",
+  "3gp",
+  "mts",
+  "m2ts",
+  "ogv",
 ];
 
 export const ACCEPT = [

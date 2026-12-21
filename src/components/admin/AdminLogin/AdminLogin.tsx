@@ -6,8 +6,7 @@ import PasswordStep from "./PasswordStep/PasswordStep";
 import styles from "./AdminLogin.module.scss";
 
 type Step =
-  | { name: "password"; notice?: string }
-  | { name: "code"; maskedEmail: string };
+  { name: "password"; notice?: string } | { name: "code"; maskedEmail: string };
 
 export default function AdminLogin() {
   const [step, setStep] = useState<Step>({ name: "password" });

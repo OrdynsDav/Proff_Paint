@@ -17,10 +17,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.wallpaperscraft.ru" },
-      new URL("https://s3.regru.cloud/proff-paint-media/**")
+      new URL("https://s3.regru.cloud/proff-paint-media/**"),
     ],
     maximumResponseBody: 500_000_000,
-    qualities: [100, 95, 90, 85, 80]
+    qualities: [100, 95, 90, 85, 80],
   },
 };
 

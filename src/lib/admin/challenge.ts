@@ -42,8 +42,15 @@ export function createChallenge(): NewChallenge {
   return { code, token: encodeToken(payload, ADMIN_SESSION_SECRET), maxAge };
 }
 
-export async function storeChallenge({ token, maxAge }: NewChallenge): Promise<void> {
-  (await cookies()).set(CHALLENGE_COOKIE, token, cookieOptions(maxAge, CHALLENGE_PATH));
+export async function storeChallenge({
+  token,
+  maxAge,
+}: NewChallenge): Promise<void> {
+  (await cookies()).set(
+    CHALLENGE_COOKIE,
+    token,
+    cookieOptions(maxAge, CHALLENGE_PATH),
+  );
 }
 
 export async function clearChallenge(): Promise<void> {
@@ -58,13 +65,19 @@ export async function checkChallenge(code: string): Promise<ChallengeResult> {
 
   prune(Date.now());
 
-  const state = states.get(payload.id) ?? { failed: 0, used: false, exp: payload.exp };
+  const state = states.get(payload.id) ?? {
+    failed: 0,
+    used: false,
+    exp: payload.exp,
+  };
   states.set(payload.id, state);
 
   if (state.used) return "expired";
   if (state.failed >= MAX_FAILED_ATTEMPTS) return "locked";
 
-  if (!safeEqual(hashCode(payload.id, code, ADMIN_SESSION_SECRET), payload.hash)) {
+  if (
+    !safeEqual(hashCode(payload.id, code, ADMIN_SESSION_SECRET), payload.hash)
+  ) {
     state.failed += 1;
     return state.failed >= MAX_FAILED_ATTEMPTS ? "locked" : "invalid";
   }

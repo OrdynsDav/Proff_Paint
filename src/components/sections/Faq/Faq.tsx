@@ -9,49 +9,44 @@ export default function Faq() {
 
   return (
     <Section className={styles.root}>
-        <div className={styles.grid}>
-          <div className={styles.heading}>
-            <SectionHeading label={label} title={title} />
-            <Text
-              size="base"
-              fluid="cqi"
-              variant="muted"
-              className={styles.lead}
-            >
-              {lead}
-            </Text>
-          </div>
-          <div className={styles.list}>
-            {items.map((item, index) => (
-              <details
-                key={item.question}
-                className={styles.item}
-                name="faq"
-                open={index === 0}
-              >
-                <summary className={styles.question}>
-                  <Text
-                    as="span"
-                    size="base"
-                    fluid="cqi"
-                    weight="semibold"
-                    leading="tight"
-                  >
-                    {item.question}
-                  </Text>
-                </summary>
-                <Text
-                  size="sm"
-                  fluid="cqi"
-                  variant="muted"
-                  className={styles.answer}
-                >
-                  {item.answer}
-                </Text>
-              </details>
-            ))}
-          </div>
+      <div className={styles.grid}>
+        <div className={styles.heading}>
+          <SectionHeading label={label} title={title} />
+          <Text size="base" fluid="cqi" variant="muted" className={styles.lead}>
+            {lead}
+          </Text>
         </div>
+        <div className={styles.list}>
+          {items.map((item, index) => (
+            <details
+              key={item.question}
+              className={styles.item}
+              name="faq"
+              open={index === 0}
+            >
+              <summary className={styles.question}>
+                <Text
+                  as="span"
+                  size="base"
+                  fluid="cqi"
+                  weight="semibold"
+                  leading="tight"
+                >
+                  {item.question}
+                </Text>
+              </summary>
+              <Text
+                size="sm"
+                fluid="cqi"
+                variant="muted"
+                className={styles.answer}
+              >
+                {item.answer}
+              </Text>
+            </details>
+          ))}
+        </div>
+      </div>
     </Section>
   );
 }

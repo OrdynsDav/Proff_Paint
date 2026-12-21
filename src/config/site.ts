@@ -95,7 +95,7 @@ export const siteConfig = {
     label: "Галерея",
     title: "Результат, который видно",
     categories: galleryCategories,
-    items: galleryItems
+    items: galleryItems,
   },
   footer: {
     bg: "/footer.jpg",

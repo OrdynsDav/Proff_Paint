@@ -3,7 +3,11 @@ import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookieOptions } from "./cookie-options";
-import { createSessionToken, SESSION_COOKIE, verifySessionToken } from "./session-token";
+import {
+  createSessionToken,
+  SESSION_COOKIE,
+  verifySessionToken,
+} from "./session-token";
 
 export async function setSession(): Promise<void> {
   await io();

@@ -10,7 +10,7 @@
 }
 
 .gallery {
-  aspect-ratio: 16 / 9; 
+  aspect-ratio: 16 / 9;
   width: 100%;
   opacity: 1;
   transition: opacity 0.3s ease;
@@ -37,16 +37,16 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9; 
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: $radius-lg;
   user-select: none;
 
   @include up(md) {
-    aspect-ratio: 1 / 1; 
+    aspect-ratio: 1 / 1;
 
     @include cq-up(xl) {
-      aspect-ratio: 2 / 3; 
+      aspect-ratio: 2 / 3;
     }
   }
 }

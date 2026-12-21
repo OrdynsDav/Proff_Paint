@@ -5,7 +5,9 @@ const LOGIN_PATH = "/admin/login";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isAuthed = verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+  const isAuthed = verifySessionToken(
+    request.cookies.get(SESSION_COOKIE)?.value,
+  );
   const isLoginPage = pathname === LOGIN_PATH;
 
   if (!isAuthed && !isLoginPage) {

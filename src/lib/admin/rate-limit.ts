@@ -3,7 +3,9 @@ import "server-only";
 type Bucket = { count: number; resetAt: number };
 
 // globalThis, чтобы состояние пережило HMR в dev
-const g = globalThis as typeof globalThis & { __adminRateLimit?: Map<string, Bucket> };
+const g = globalThis as typeof globalThis & {
+  __adminRateLimit?: Map<string, Bucket>;
+};
 const buckets = (g.__adminRateLimit ??= new Map<string, Bucket>());
 
 export function hit(key: string, limit: number, windowMs: number) {

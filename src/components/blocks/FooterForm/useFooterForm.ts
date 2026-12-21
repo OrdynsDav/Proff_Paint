@@ -36,7 +36,10 @@ export function useFooterForm(
     };
 
   const handleBlur = (field: Field) => () => {
-    setErrors((prev) => ({ ...prev, [field]: validateField(field, values[field]) }));
+    setErrors((prev) => ({
+      ...prev,
+      [field]: validateField(field, values[field]),
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

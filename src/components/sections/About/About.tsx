@@ -7,18 +7,19 @@ import AboutGallery from "@/components/blocks/AboutGallery/AboutGallery";
 import { siteConfig } from "@/config/site";
 
 export default function About() {
-  const {label, title, description, link, items} = siteConfig.about
+  const { label, title, description, link, items } = siteConfig.about;
   return (
-    <Section className={styles.about} containerClassName={styles.about__container}>
+    <Section
+      className={styles.about}
+      containerClassName={styles.about__container}
+    >
       <div className={styles.about__wrapper}>
         <AboutGallery images={items} />
         <div className={styles.about__content}>
-          <SectionHeading
-            label={label}
-            title={title}
-            titleSize="xl"
-          />
-          <Text variant="muted" fluid={"cqi"}>{description}</Text>
+          <SectionHeading label={label} title={title} titleSize="xl" />
+          <Text variant="muted" fluid={"cqi"}>
+            {description}
+          </Text>
           <Button className={styles.about__btn} href={link.href}>
             {link.label}
           </Button>

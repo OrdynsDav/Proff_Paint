@@ -2,7 +2,7 @@ import Banner from "@/components/shared/Banner/Banner";
 import Button from "@/components/shared/Button/Button";
 import Section from "@/components/shared/Section/Section";
 import { siteConfig } from "@/config/site";
-import styles from "./Amenities.module.scss"
+import styles from "./Amenities.module.scss";
 import { ROUTES } from "@/config/routes";
 
 export default function Amenities() {

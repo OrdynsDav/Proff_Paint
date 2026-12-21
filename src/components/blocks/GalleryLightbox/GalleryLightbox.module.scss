@@ -1,115 +1,115 @@
 .dialog {
-    width: min(64rem, calc(100% - 1.5rem));
-    max-width: none;
-    max-height: calc(100dvh - 1.5rem);
-    margin: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    overflow: visible;
-    overflow-y: scroll;
-    scrollbar-width: none;
+  width: min(64rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  overflow-y: scroll;
+  scrollbar-width: none;
 
-    &::backdrop {
-        background: $color-overlay;
-    }
+  &::backdrop {
+    background: $color-overlay;
+  }
 
-    @include down("sm") {
-        width: 100%;
-        height: 100dvh;
-        max-height: none;
-        overflow: hidden;
-    }
+  @include down("sm") {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    overflow: hidden;
+  }
 }
 
 .panel {
-    border-radius: $radius-lg;
-    background: $color-white;
-    overflow: hidden;
+  border-radius: $radius-lg;
+  background: $color-white;
+  overflow: hidden;
 
-    @include down("sm") {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        border-radius: 0;
-    }
+  @include down("sm") {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 0;
+  }
 }
 
 .swiper {
-    width: 100%;
-    aspect-ratio: 16 / 10;
+  width: 100%;
+  aspect-ratio: 16 / 10;
 
-    @include down("sm") {
-        flex: 1;
-        min-height: 0;
-        aspect-ratio: auto;
-        background: $color-dark;
-    }
+  @include down("sm") {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+    background: $color-dark;
+  }
 }
 
 .slide {
-    position: relative;
-    height: 100%;
+  position: relative;
+  height: 100%;
 }
 
 .image {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .media {
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 }
 
 .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $gap-sm;
-    padding: $gap-sm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap-sm;
+  padding: $gap-sm;
 
-    @include down("sm") {
-        flex-direction: column;
-        align-items: stretch;
-        padding-bottom: calc(#{$gap-sm} + env(safe-area-inset-bottom));
-    }
+  @include down("sm") {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: calc(#{$gap-sm} + env(safe-area-inset-bottom));
+  }
 }
 
 .info {
-    display: grid;
-    gap: 0.125rem;
+  display: grid;
+  gap: 0.125rem;
 }
 
 .controls {
-    display: flex;
-    align-items: center;
-    gap: $gap-2xs;
+  display: flex;
+  align-items: center;
+  gap: $gap-2xs;
 
-    @include down("sm") {
-        justify-content: space-between;
-    }
+  @include down("sm") {
+    justify-content: space-between;
+  }
 }
 
 .counter {
-    margin-right: $gap-2xs;
+  margin-right: $gap-2xs;
 }
 
 .icon {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    transition: background-color 0.2s;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  transition: background-color 0.2s;
 
-    svg {
-        width: 1.25rem;
-        height: 1.25rem;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }

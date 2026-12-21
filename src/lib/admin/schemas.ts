@@ -9,5 +9,9 @@ export const PasswordSchema = v.object({
 });
 
 export const CodeSchema = v.object({
-  code: v.pipe(v.string(), v.trim(), v.regex(/^\d{6}$/, "Введите 6 цифр из письма")),
+  code: v.pipe(
+    v.string(),
+    v.trim(),
+    v.regex(/^\d{6}$/, "Введите 6 цифр из письма"),
+  ),
 });

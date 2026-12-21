@@ -7,7 +7,7 @@ import FooterForm from "@/components/blocks/FooterForm/FooterForm";
 
 export default function Footer() {
   const { bg, bgHeight, bgWidth, title, subtitle } = siteConfig.footer;
-  
+
   return (
     <footer className={styles.footer} id="footer">
       <Container>

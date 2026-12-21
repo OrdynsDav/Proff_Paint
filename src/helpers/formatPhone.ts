@@ -4,13 +4,18 @@ export function formatPhone(input: string, prev = ""): string {
   let digits = input.replace(/\D/g, "");
 
   // удалили только символ маски, цифры те же — удаляем последнюю цифру
-  if (prev && input.length < prev.length && digits === prev.replace(/\D/g, "")) {
+  if (
+    prev &&
+    input.length < prev.length &&
+    digits === prev.replace(/\D/g, "")
+  ) {
     digits = digits.slice(0, -1);
   }
 
   if (!digits) return "";
 
-  if (digits[0] === "8") digits = "7" + digits.slice(1); // 8 → +7
+  if (digits[0] === "8")
+    digits = "7" + digits.slice(1); // 8 → +7
   else if (digits[0] !== "7") digits = "7" + digits; // 9xx... → +7 9xx...
 
   const d = digits.slice(1, 11); // 10 цифр после кода страны

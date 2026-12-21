@@ -1,21 +1,21 @@
 // Основной
-$color-primary: #F2A531;
-$color-primary-hover: #DD9220;
+$color-primary: #f2a531;
+$color-primary-hover: #dd9220;
 
 // Тёмные (шапка, заголовки, тёмные блоки)
-$color-dark: #1A1F25;
+$color-dark: #1a1f25;
 
 // Светлые (фон сайта, карточки, форма)
-$color-white: #FFFFFF;
+$color-white: #ffffff;
 
 // Текст
-$color-text-on-light: #1A1F25;   // заголовки и основной текст на белом
-$color-text-muted: #515256;      // абзацы и подписи на белом
-$color-text-on-dark: #FFFFFF;    // текст на тёмных блоках
-$color-text-on-primary: #1A1F25; // текст на оранжевых кнопках и плашках
+$color-text-on-light: #1a1f25; // заголовки и основной текст на белом
+$color-text-muted: #515256; // абзацы и подписи на белом
+$color-text-on-dark: #ffffff; // текст на тёмных блоках
+$color-text-on-primary: #1a1f25; // текст на оранжевых кнопках и плашках
 
 // Прочее
-$color-border: #E6E8EB;                  // границы карточек и полей формы
-$color-overlay: rgba(0, 0, 0, 0.7);   // затемнение фото в блоке с формой
+$color-border: #e6e8eb; // границы карточек и полей формы
+$color-overlay: rgba(0, 0, 0, 0.7); // затемнение фото в блоке с формой
 $color-error: #d93025;
 $color-success: #1e8e3e; // контраст на белом ~4.5:1, проходит AA для обычного текста

@@ -44,7 +44,10 @@ export default function TypographyPage() {
 
         {/* 1. Размер × fluid */}
         {fluids.map((fluid) => (
-          <section key={String(fluid)} className={`${styles.section} ${styles.cq}`}>
+          <section
+            key={String(fluid)}
+            className={`${styles.section} ${styles.cq}`}
+          >
             <Text as="h2" size="xl" weight="semibold">
               Размеры, fluid = {String(fluid)}
             </Text>
@@ -61,70 +64,70 @@ export default function TypographyPage() {
           </section>
         ))}
 
-      {/* 2. Размер × жирность */}
-      <section className={styles.section}>
-        <Text as="h2" size="xl" weight="semibold">
-          Размер × жирность
-        </Text>
-        <div className={styles.matrix}>
-          <span />
-          {weights.map((w) => (
-            <Text key={w} size="xs" fluid={false} variant="muted">
-              {w}
-            </Text>
-          ))}
-          {sizes.map((size) => (
-            <div key={size} className={styles.matrixRow}>
-              <Text size="xs" fluid={false} variant="muted">
-                {size}
+        {/* 2. Размер × жирность */}
+        <section className={styles.section}>
+          <Text as="h2" size="xl" weight="semibold">
+            Размер × жирность
+          </Text>
+          <div className={styles.matrix}>
+            <span />
+            {weights.map((w) => (
+              <Text key={w} size="xs" fluid={false} variant="muted">
+                {w}
               </Text>
-              {weights.map((w) => (
-                <Text key={w} size={size} weight={w}>
-                  Покраска
+            ))}
+            {sizes.map((size) => (
+              <div key={size} className={styles.matrixRow}>
+                <Text size="xs" fluid={false} variant="muted">
+                  {size}
                 </Text>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
+                {weights.map((w) => (
+                  <Text key={w} size={size} weight={w}>
+                    Покраска
+                  </Text>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* 3. Варианты */}
-      <section className={styles.section}>
-        <Text as="h2" size="xl" weight="semibold">
-          Варианты
-        </Text>
-        <div className={styles.variants}>
-          {variants.map(({ name, bg }) => (
-            <div key={name} className={`${styles.variantCard} ${bg}`}>
-              <Text size="xs" fluid={false} variant={name}>
-                {name}
-              </Text>
-              <Text size="lg" weight="semibold" variant={name}>
-                {sample}
-              </Text>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* 3. Варианты */}
+        <section className={styles.section}>
+          <Text as="h2" size="xl" weight="semibold">
+            Варианты
+          </Text>
+          <div className={styles.variants}>
+            {variants.map(({ name, bg }) => (
+              <div key={name} className={`${styles.variantCard} ${bg}`}>
+                <Text size="xs" fluid={false} variant={name}>
+                  {name}
+                </Text>
+                <Text size="lg" weight="semibold" variant={name}>
+                  {sample}
+                </Text>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* 4. Межстрочный интервал */}
-      <section className={styles.section}>
-        <Text as="h2" size="xl" weight="semibold">
-          Межстрочный интервал
-        </Text>
-        <div className={styles.leadings}>
-          {leadings.map((leading) => (
-            <div key={leading}>
-              <Text size="xs" fluid={false} variant="muted">
-                {leading}
-              </Text>
-              <Text size="base" leading={leading}>
-                {long}
-              </Text>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* 4. Межстрочный интервал */}
+        <section className={styles.section}>
+          <Text as="h2" size="xl" weight="semibold">
+            Межстрочный интервал
+          </Text>
+          <div className={styles.leadings}>
+            {leadings.map((leading) => (
+              <div key={leading}>
+                <Text size="xs" fluid={false} variant="muted">
+                  {leading}
+                </Text>
+                <Text size="base" leading={leading}>
+                  {long}
+                </Text>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </ViewTransition>
   );

@@ -20,7 +20,11 @@ export async function uploadFile(
   const { key, uploadId, partSize } = started;
 
   try {
-    for (let offset = 0, part = 1; offset < file.size; offset += partSize, part += 1) {
+    for (
+      let offset = 0, part = 1;
+      offset < file.size;
+      offset += partSize, part += 1
+    ) {
       const url = await signUploadPart({ key, uploadId, partNumber: part });
 
       await putPart(url, file.slice(offset, offset + partSize), (loaded) =>

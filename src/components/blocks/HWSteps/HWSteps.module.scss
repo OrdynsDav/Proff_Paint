@@ -2,9 +2,9 @@
   flex: 1;
   container-type: inline-size;
   --badge: 3rem;
-  --icon: 10rem;      // высота самой большой иконки (160px), чтобы строки совпадали
-  --arrow: 2.625rem;  // = размер ArrowRight (42px)
-  --step-gap: 1rem;   // отступ между бейджем, иконкой и текстом
+  --icon: 10rem; // высота самой большой иконки (160px), чтобы строки совпадали
+  --arrow: 2.625rem; // = размер ArrowRight (42px)
+  --step-gap: 1rem; // отступ между бейджем, иконкой и текстом
 
   &__list {
     display: flex;
@@ -29,7 +29,9 @@
     height: var(--arrow);
     color: $color-primary;
     // центр стрелки = центр иконки
-    margin-top: calc(var(--badge) + var(--step-gap) + (var(--icon) - var(--arrow)) / 2);
+    margin-top: calc(
+      var(--badge) + var(--step-gap) + (var(--icon) - var(--arrow)) / 2
+    );
 
     @container (max-width: 40rem) {
       margin-top: 0;
