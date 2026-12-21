@@ -28,12 +28,29 @@ const EnvSchema = v.object({
   SMTP_FROM: v.pipe(v.string(), v.nonEmpty()),
 });
 
+export class AdminEnvError extends Error {}
+
 export type AdminEnv = v.InferOutput<typeof EnvSchema>;
 
 let cached: AdminEnv | undefined;
 
 // Читаем лениво, чтобы `next build` не падал без env
 export function getAdminEnv(): AdminEnv {
-  cached ??= v.parse(EnvSchema, process.env);
+  if (cached) return cached;
+
+  const result = v.safeParse(EnvSchema, process.env);
+  if (!result.success) {
+    const names = new Set(
+      result.issues.flatMap(
+        (issue) => issue.path?.map((item) => String(item.key)) ?? [],
+      ),
+    );
+
+    throw new AdminEnvError(
+      `Некорректные переменные окружения: ${[...names].join(", ")}`,
+    );
+  }
+
+  cached = result.output;
   return cached;
 }

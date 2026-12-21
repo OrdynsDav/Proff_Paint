@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { cancelLoginAction, verifyCodeAction } from "@/app/admin/_actions/login";
+import { cancelLoginAction } from "@/app/admin/_actions/cancel-login";
+import { verifyCodeAction } from "@/app/admin/_actions/verify-code";
 import Button from "@/components/shared/Button/Button";
 import Field from "@/components/shared/Field/Field";
 import SubmitButton from "@/components/shared/SubmitButton/SubmitButton";
@@ -47,6 +48,7 @@ export default function CodeStep({ maskedEmail, onRestart }: CodeStepProps) {
             autoComplete="one-time-code"
             pattern="\d{6}"
             maxLength={6}
+            error={state.fieldErrors?.code}
             required
           />
           <SubmitButton fullWidth pendingText="Проверяем…">
