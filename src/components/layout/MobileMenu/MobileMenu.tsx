@@ -9,9 +9,12 @@ import BurgerMenu from "@/components/icons/BurgerMenu";
 import CloseIcon from "@/components/icons/CloseIcon";
 import { ROUTES } from "@/config/routes";
 
-export default function MobileMenu() {
+export default function MobileMenu({ isAdmin = false }: { isAdmin?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navItems = isAdmin
+    ? [...siteConfig.nav, { label: "Админка", href: ROUTES.admin }]
+    : siteConfig.nav;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -70,7 +73,7 @@ export default function MobileMenu() {
           </button>
         </div>
         <ul className={styles.menu__list}>
-          {siteConfig.nav.map(({ label, href }) => (
+          {navItems.map(({ label, href }) => (
             <li key={label}>
               <Link
                 className={styles.menu__link}

@@ -1,0 +1,13 @@
+.header {
+  background: $color-dark;
+  color: $color-text-on-dark;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap-sm;
+  padding-block: $gap-sm;
+}

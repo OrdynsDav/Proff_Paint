@@ -1,0 +1,22 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: $gap-sm;
+  background: $color-dark;
+}
+
+.card {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-sm;
+  padding: $gap-md;
+  border-radius: $radius-lg;
+  background: $color-white;
+
+  @include up("sm") {
+    padding: $gap-lg;
+  }
+}
