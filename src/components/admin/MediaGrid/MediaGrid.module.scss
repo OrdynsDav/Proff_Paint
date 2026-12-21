@@ -1,0 +1,17 @@
+.section {
+  display: grid;
+  gap: $gap-sm;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $gap-xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up("lg") {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

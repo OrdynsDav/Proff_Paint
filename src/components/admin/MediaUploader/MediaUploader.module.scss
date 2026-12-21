@@ -1,0 +1,36 @@
+.uploader {
+  display: grid;
+  gap: $gap-sm;
+}
+
+.drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: $gap-2xs;
+  padding: $gap-lg $gap-sm;
+  border: 2px dashed $color-border;
+  border-radius: $radius-lg;
+  text-align: center;
+  cursor: pointer;
+
+  @include hover {
+    border-color: $color-primary;
+  }
+
+  &:focus-within {
+    border-color: $color-primary;
+  }
+
+  &[data-busy] {
+    cursor: progress;
+  }
+}
+
+// визуально скрыт, но доступен с клавиатуры
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
