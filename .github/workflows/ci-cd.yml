@@ -65,7 +65,11 @@ jobs:
       # Архив собирается только для main: именно он, а не пересобранный на сервере код, уходит в прод
       - name: Pack release
         if: github.event_name == 'push'
-        run: tar czf release.tgz --exclude=node_modules --exclude=.git --exclude=.github --exclude=release.tgz .
+        run: |
+          touch release.tgz
+          tar czf release.tgz \
+            --exclude=node_modules --exclude=.git --exclude=.github \
+            --exclude=.next/cache --exclude=release.tgz .
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
