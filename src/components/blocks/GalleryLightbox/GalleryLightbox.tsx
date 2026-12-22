@@ -66,7 +66,7 @@ export default function GalleryLightbox({
     <dialog
       ref={dialogRef}
       className={styles.dialog}
-      aria-label="Просмотр фото"
+      aria-label="Просмотр работ"
       onClose={onClose}
       onClick={onDialogClick}
     >
@@ -92,7 +92,10 @@ export default function GalleryLightbox({
             }}
           >
             {items.map((slide, i) => (
-              <SwiperSlide key={slide.src} className={styles.slide}>
+              <SwiperSlide
+                key={slide.type === "video" ? slide.videoWebm : slide.src}
+                className={styles.slide}
+              >
                 {slide.type === "video" ? (
                   // swiper-no-swiping: перемотка по таймлайну не листает слайды
                   <div className={cn(styles.media, "swiper-no-swiping")}>

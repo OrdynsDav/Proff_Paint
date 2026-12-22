@@ -1,10 +1,11 @@
 import { requireAdmin } from "@/lib/admin/session";
 import { listMedia } from "@/lib/media/list-media";
 import { listPending } from "@/lib/media/queue";
-import MediaGrid from "../MediaGrid/MediaGrid";
 import MediaUploader from "../MediaUploader/MediaUploader";
 import PendingVideos from "../PendingVideos/PendingVideos";
 import styles from "./AdminMedia.module.scss";
+import AdminTabs from "../AdminTabs/AdminTabs";
+import MediaSectionManager from "../MediaSectionManager/MediaSectionManager";
 
 export default async function AdminMedia() {
   await requireAdmin();
@@ -14,13 +15,14 @@ export default async function AdminMedia() {
     listMedia("video"),
     listPending(),
   ]);
+  const mediaKey = [...images, ...videos].map(({ key }) => key).join("|");
 
   return (
     <div className={styles.media}>
       <MediaUploader />
       <PendingVideos items={pending} />
-      <MediaGrid title="Фото" items={images} />
-      <MediaGrid title="Видео" items={videos} />
+      <AdminTabs images={images} videos={videos} />
+      <MediaSectionManager key={mediaKey} images={images} videos={videos} />
     </div>
   );
 }

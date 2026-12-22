@@ -1,0 +1,20 @@
+.card {
+  display: grid;
+  align-content: start;
+  gap: $gap-xs;
+  min-width: 0;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $gap-xs;
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: $gap-xs;
+  min-width: 0;
+}
+
+.filename {
+  overflow-wrap: anywhere;
+}

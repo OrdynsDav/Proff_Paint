@@ -5,7 +5,7 @@
 `.github/workflows/ci-cd.yml` запускается на Pull Request в `main` и push в `main`.
 
 - Check job выполняет `pnpm lint`, `pnpm exec next typegen`, `pnpm exec tsc --noEmit`.
-- Build job выполняет `pnpm build`. Для push в `main` он упаковывает release archive и сохраняет artifact на 7 дней.
+- Build job выполняет `pnpm build`. На Pull Request он использует статические медиа из репозитория без доступа к S3; на push в `main` читает production-медиа из S3, упаковывает release archive и сохраняет artifact на 7 дней.
 - Deploy job запускается только после успешных check/build на push в `main`.
 - Workflow передаёт архив серверу через SSH и запускает `scripts/deploy-remote.sh`.
 - После переключения workflow проверяет production HTTP response.

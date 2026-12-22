@@ -45,7 +45,9 @@
 5. Action проверяет session и входные данные. Для каждой части создаётся presigned URL; браузер отправляет часть в S3 через XHR.
 6. После завершения multipart upload invalidates `MEDIA_CACHE_TAG` через `updateTag()` и обновляет маршрут через `refresh()`.
 7. Исходные видео попадают в `incoming/`; in-memory очередь запускает один `ffmpeg` процесс за раз и пишет WebM в `videos/`.
-8. Сайт может получить список через `getMedia()`, но в текущем дереве этот helper не вызывается; страницы используют локальные данные из `siteConfig`.
+8. `MediaSectionManager` позволяет сначала выбрать секцию, затем набор фото; для списка работ галереи доступны фото и видео. Защищённый `save-section-media.ts` проверяет администратора и Valibot-схему, затем сохраняет назначения и данные галереи в S3-тегах.
+9. Публичные секции используют `getMediaForSection()` и заменяют подходящие статические изображения назначенными файлами. Текстовые данные остаются из `siteConfig`; для списка работ заголовок, описание и категория берутся из S3-тегов. Назначенные фото и видео списка работ отображаются вместе, отсортированные по времени загрузки. Незанятые слоты используют исходные статические медиа.
+10. Чтение списка медиа и назначений кэшируется под `MEDIA_CACHE_TAG`; upload, delete и изменение назначений инвалидируют этот тег.
 
 ## Server и client
 
@@ -62,8 +64,8 @@
 - Admin `AdminGate` вызывает `requireAdmin()` внутри `<Suspense fallback={null}>`.
 - `AdminPage` ставит `AdminMedia` в отдельную границу `Suspense` с текстовым fallback.
 - В `src/lib/admin/session.ts` `hasSession()` сначала читает cookie, затем вызывает `io()` перед проверкой токена. `connection()` в проектном коде не найден; не заменяй один API другим без проверки установленной документации.
-- `src/lib/media/get-media.ts` содержит `"use cache"`, `cacheTag(MEDIA_CACHE_TAG)` и `cacheLife("hours")`. Функция сейчас не имеет найденных call sites.
-- `updateTag()` нужен в upload action для немедленного истечения cache tag; `refresh()` обновляет текущий route после upload/conversion actions.
+- `src/lib/media/get-media.ts` содержит `getMedia()` и `getMediaForSection()` с `"use cache"`, `cacheTag(MEDIA_CACHE_TAG)` и `cacheLife("hours")`.
+- Upload, delete и изменение placement вызывают `updateTag(MEDIA_CACHE_TAG)`; `refresh()` обновляет текущий route после административной мутации.
 - Помещай чтение request-time данных за существующей границей `Suspense`. См. локальную документацию Next.js 16 в `node_modules/next/dist/docs/app/getting-started/caching.md` и `app/guides/authentication-with-cache-components.md`.
 
 ## Поток входа

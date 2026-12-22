@@ -1,4 +1,6 @@
 import * as v from "valibot";
+import { galleryCategories } from "@/data/site";
+import { MEDIA_SECTION_IDS } from "./constants";
 
 export const fileSchema = v.object({
   name: v.string(),
@@ -28,3 +30,64 @@ export const partSchema = v.object({
 });
 
 export const incomingKeySchema = v.pipe(key, v.startsWith("incoming/"));
+
+export const photoKeySchema = v.pipe(key, v.startsWith("photos/"));
+
+const mediaKey = v.pipe(
+  v.string(),
+  v.regex(
+    /^(photos|videos)\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
+  ),
+);
+
+const galleryCategory = v.pipe(
+  v.string(),
+  v.maxLength(32),
+  v.check((id) =>
+    galleryCategories.some((category) => category.id === id && id !== "all"),
+  ),
+);
+
+const sectionMediaItemSchema = v.object({
+  key: mediaKey,
+  title: v.optional(
+    v.pipe(
+      v.string(),
+      v.maxLength(200),
+      v.check((value) => value.trim() !== ""),
+    ),
+  ),
+  description: v.optional(
+    v.pipe(
+      v.string(),
+      v.maxLength(256),
+      v.check((value) => value.trim() !== ""),
+    ),
+  ),
+  category: v.optional(galleryCategory),
+});
+
+export const sectionMediaSchema = v.pipe(
+  v.object({
+    section: v.picklist(MEDIA_SECTION_IDS),
+    items: v.pipe(
+      v.array(sectionMediaItemSchema),
+      v.check(
+        (items) => new Set(items.map((item) => item.key)).size === items.length,
+      ),
+    ),
+  }),
+  v.check(({ section, items }) =>
+    section === "gallery"
+      ? items.every((item) =>
+          Boolean(item.title && item.description && item.category),
+        )
+      : items.every(
+          (item) =>
+            item.key.startsWith("photos/") &&
+            item.title === undefined &&
+            item.description === undefined &&
+            item.category === undefined,
+        ),
+  ),
+);

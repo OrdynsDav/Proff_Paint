@@ -4,9 +4,11 @@ import { siteConfig } from "@/config/site";
 import Image from "next/image";
 import Text from "@/components/shared/Text/Text";
 import FooterForm from "@/components/blocks/FooterForm/FooterForm";
+import { getMediaForSection } from "@/lib/media/get-media";
 
-export default function Footer() {
+export default async function Footer() {
   const { bg, bgHeight, bgWidth, title, subtitle } = siteConfig.footer;
+  const [footerImage] = await getMediaForSection("footer", "image");
 
   return (
     <footer className={styles.footer} id="footer">
@@ -15,7 +17,7 @@ export default function Footer() {
           <div className={styles.footer__background}>
             <Image
               className={styles.footer__img}
-              src={bg}
+              src={footerImage?.url ?? bg}
               alt="Фоновое изображение подвала Proff Paint"
               loading="lazy"
               width={bgWidth}

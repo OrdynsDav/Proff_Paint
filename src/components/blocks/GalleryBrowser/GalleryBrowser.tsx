@@ -63,7 +63,7 @@ export default function GalleryBrowser({
       {visible.length > 0 ? (
         <ul className={styles.grid}>
           {visible.map((item, index) => (
-            <li key={item.src}>
+            <li key={item.type === "video" ? item.videoWebm : item.src}>
               <button
                 type="button"
                 className={styles.item}
@@ -85,20 +85,27 @@ export default function GalleryBrowser({
                     </span>
                   )}
                 </span>
-                <span className={styles.caption}>
+                <div className={styles.caption}>
                   <Text
-                    as="span"
+                    as="h3"
                     size="sm"
                     fluid="cqi"
                     weight="semibold"
                     leading="tight"
+                    lines={2}
                   >
                     {item.title}
                   </Text>
-                  <Text as="span" size="xs" fluid="cqi" variant="muted">
+                  <Text
+                    as="span"
+                    size="xs"
+                    fluid="cqi"
+                    variant="muted"
+                    lines={2}
+                  >
                     {item.description}
                   </Text>
-                </span>
+                </div>
               </button>
             </li>
           ))}

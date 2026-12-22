@@ -46,6 +46,8 @@ className={cn(styles.container, className)}
 
 Клади stylesheet рядом с компонентом и используй Sass tokens из `src/styles/_variables.scss`, `src/styles/_sizes.scss`, `src/styles/_mixins.scss`. `next.config.ts` уже добавляет эти модули через `additionalData`.
 
+Для адаптивности и других media conditions сначала применяй существующий миксин. Прямой `@media` используй только при отсутствии подходящего миксина.
+
 ```scss
 .root {
   display: grid;
@@ -98,7 +100,7 @@ Auth UI messages размещай в `src/lib/admin/auth/messages.ts`; тран�
 
 Меняй статический текст/цены/списки в `src/data/site.ts`, конфигурацию композиции — в `src/config/site.ts`, именованные маршруты — в `src/config/routes.ts`. Примеры использования — `src/components/sections/PriceList/PriceList.tsx` и `src/components/sections/Projects/Projects.tsx`.
 
-Не так: не записывай контент в клиентский state или компонент, если он относится к существующим статическим массивам. Не утверждай, что динамическая галерея сайта уже читает S3: найденный `getMedia()` сейчас не используется.
+Не так: не записывай контент в клиентский state или компонент, если он относится к существующим статическим массивам. Для секционных медиа используй `getMediaForSection()` и существующие placements; не создавай параллельный способ чтения назначений из S3.
 
 ## Комментарии
 

@@ -1,0 +1,10 @@
+.root {
+  display: grid;
+  gap: $gap-sm;
+}
+
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-xs;
+}

@@ -14,7 +14,7 @@
   text-align: center;
   cursor: pointer;
 
-  @include hover {
+  @include hover-focus {
     border-color: $color-primary;
   }
 
@@ -24,6 +24,7 @@
 
   &[data-busy] {
     cursor: progress;
+    border-color: $color-primary;
   }
 }
 

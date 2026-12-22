@@ -4,9 +4,11 @@ import Container from "@/components/shared/Container/Container";
 import { siteConfig } from "@/config/site";
 import Image from "next/image";
 import Button from "@/components/shared/Button/Button";
+import { getMediaForSection } from "@/lib/media/get-media";
 
-export default function Hero() {
+export default async function Hero() {
   const { bg, bgHeight, bgWidth, title, subtitle, links } = siteConfig.hero;
+  const [heroImage] = await getMediaForSection("home-hero", "image");
 
   return (
     <section className={styles.hero}>
@@ -15,7 +17,7 @@ export default function Hero() {
           <div className={styles.hero__background}>
             <Image
               className={styles.hero__img}
-              src={bg}
+              src={heroImage?.url ?? bg}
               alt="Фоновое изображение главной секции Proff Paint"
               width={bgWidth}
               height={bgHeight}

@@ -1,0 +1,50 @@
+.panel {
+  display: grid;
+  gap: $gap-sm;
+}
+
+.header,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap-xs;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $gap-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up("md") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up("xl") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.empty {
+  display: grid;
+  gap: $gap-2xs;
+  border: 1px dashed $color-border;
+  border-radius: $radius-md;
+  padding: $gap-md;
+}
+
+.error {
+  color: $color-error;
+}
+
+.success {
+  color: $color-success;
+}
+
+.actions {
+  justify-content: flex-start;
+}

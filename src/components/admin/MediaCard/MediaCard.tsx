@@ -1,8 +1,17 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { deleteMedia } from "@/app/admin/_actions/delete-media";
+import Button from "@/components/shared/Button/Button";
 import SkeletonImage from "@/components/shared/SkeletonImage/SkeletonImage";
 import type { MediaItem } from "@/lib/media/types";
+import { cn } from "@/helpers/cn";
 import styles from "./MediaCard.module.scss";
 
 export default function MediaCard({ item }: { item: MediaItem }) {
+  const [pending, startTransition] = useTransition();
+  const [error, setError] = useState("");
+
   if (item.kind === "video") {
     return (
       <video
@@ -16,13 +25,36 @@ export default function MediaCard({ item }: { item: MediaItem }) {
   }
 
   return (
-    <SkeletonImage
-      wrapperClassName={styles.frame}
-      className={styles.image}
-      src={item.url}
-      alt=""
-      fill
-      sizes="(min-width: 64em) 25vw, 50vw"
-    />
+    <div className={cn(styles.frame, pending && styles.pending)}>
+      <SkeletonImage
+        wrapperClassName={styles.imageFrame}
+        className={styles.image}
+        src={item.url}
+        alt="Фотография из медиатеки"
+        fill
+        sizes="(min-width: 64em) 25vw, 50vw"
+      />
+      <Button
+        className={styles.delete}
+        size="sm"
+        type="button"
+        disabled={pending}
+        aria-label="Удалить фотографию"
+        onClick={() => {
+          startTransition(async () => {
+            setError("");
+            const result = await deleteMedia(item.key);
+            if (!result.ok) setError(result.error);
+          });
+        }}
+      >
+        {pending ? "Удаляем…" : "Удалить"}
+      </Button>
+      {error && (
+        <span className={styles.error} role="alert">
+          {error}
+        </span>
+      )}
+    </div>
   );
 }

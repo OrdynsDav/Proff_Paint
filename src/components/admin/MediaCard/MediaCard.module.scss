@@ -3,10 +3,87 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: $radius-md;
+
+  @include hover-focus {
+    &::before,
+    .delete {
+      opacity: 1;
+    }
+  }
+
+  @include no-hover {
+    &::before,
+    .delete {
+      opacity: 1;
+    }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: $color-overlay;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+}
+
+.pending {
+  @include hover-focus {
+    &::before,
+    .delete {
+      opacity: 1;
+    }
+  }
+}
+
+.frame .imageFrame {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
 }
 
 .image {
   object-fit: cover;
+}
+
+.delete {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    background-color 0.2s;
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.error {
+  position: absolute;
+  right: $gap-xs;
+  bottom: $gap-xs;
+  left: $gap-xs;
+  z-index: 1;
+  border-radius: $radius-sm;
+  padding: $gap-2xs $gap-xs;
+  background: $color-dark;
+  color: $color-white;
+  font-size: $text-sm;
+  text-align: center;
 }
 
 .media {

@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/helpers/cn";
 import Text from "../Text/Text";
 import styles from "./Field.module.scss";
+import controls from "./FormControl.module.scss";
 
 type FieldProps = Omit<ComponentPropsWithoutRef<"input">, "id"> & {
   label: string;
@@ -37,7 +38,7 @@ export default function Field({
       </Text>
       <input
         id={id}
-        className={cn(styles.input, className)}
+        className={cn(controls.control, className)}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         {...rest}

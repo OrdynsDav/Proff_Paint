@@ -1,4 +1,14 @@
+import type { MediaSection } from "./constants";
+
+export type { MediaSection } from "./constants";
+
 export type MediaKind = "image" | "video";
+
+export type GalleryMediaMetadata = {
+  title: string;
+  description: string;
+  category: string;
+};
 
 export type MediaItem = {
   key: string;
@@ -6,6 +16,8 @@ export type MediaItem = {
   kind: MediaKind;
   size: number;
   uploadedAt: string;
+  sections: MediaSection[];
+  gallery?: Partial<GalleryMediaMetadata>;
 };
 
 export type ConvertStatus = "queued" | "processing" | "error" | "stopped";

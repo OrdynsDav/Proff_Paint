@@ -5,9 +5,15 @@ import SectionHeading from "@/components/shared/SectionHeading/SectionHeading";
 import Button from "@/components/shared/Button/Button";
 import styles from "./GalleryHero.module.scss";
 import AboutGallery from "@/components/blocks/AboutGallery/AboutGallery";
+import { getMediaForSection } from "@/lib/media/get-media";
 
-export default function GalleryHero() {
+export default async function GalleryHero() {
   const { label, title, description, links, items } = siteConfig.galleryHero;
+  const media = await getMediaForSection("gallery-hero", "image");
+  const images = items.map((item, index) => ({
+    ...item,
+    src: media[index]?.url ?? item.src,
+  }));
 
   return (
     <section className={styles.hero}>
@@ -31,7 +37,7 @@ export default function GalleryHero() {
               })}
             </div>
           </div>
-          <AboutGallery images={items} />
+          <AboutGallery images={images} />
         </div>
       </Container>
     </section>

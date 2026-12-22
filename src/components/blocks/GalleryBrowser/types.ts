@@ -13,4 +13,4 @@ type GalleryBase = {
 
 export type GalleryItem =
   | (GalleryBase & { type?: "image" })
-  | (GalleryBase & { type: "video"; videoSrc: string; videoWebm?: string });
+  | (GalleryBase & { type: "video"; videoSrc?: string; videoWebm: string });
