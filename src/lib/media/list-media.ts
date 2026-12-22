@@ -29,6 +29,9 @@ export async function listObjects(prefix: string) {
 
 // всегда свежий список прямо из бакета
 export async function listMedia(kind: MediaKind): Promise<MediaItem[]> {
+  // PR builds use checked-in media fallbacks and must not access production S3.
+  if (process.env.MEDIA_BUILD_WITHOUT_S3 === "1") return [];
+
   const { bucket, endpoint } = getS3();
   const base = `${endpoint.replace(/\/$/, "")}/${bucket}`;
   const objects = await listObjects(PREFIX[kind]);

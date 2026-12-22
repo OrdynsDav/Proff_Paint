@@ -44,7 +44,8 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: production
+    environment:
+      name: ${{ github.event_name == 'push' && 'production' || 'ci' }}
     steps:
       - name: Checkout (репозиторий в формате sha256)
         env:
@@ -60,12 +61,20 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - name: Build pull request without S3
+        if: github.event_name == 'pull_request'
+        run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          S3_ENDPOINT: ${{ vars.S3_ENDPOINT }}
-          S3_REGION: ${{ vars.S3_REGION }}
-          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          MEDIA_BUILD_WITHOUT_S3: "1"
+      - name: Build production release
+        if: github.event_name == 'push'
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
           S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
           S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
       # Архив собирается только для main: именно он, а не пересобранный на сервере код, уходит в прод
