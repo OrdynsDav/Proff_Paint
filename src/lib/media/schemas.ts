@@ -28,3 +28,5 @@ export const partSchema = v.object({
 });
 
 export const incomingKeySchema = v.pipe(key, v.startsWith("incoming/"));
+
+export const photoKeySchema = v.pipe(key, v.startsWith("photos/"));

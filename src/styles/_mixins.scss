@@ -88,6 +88,12 @@ $breakpoints: (
   }
 }
 
+@mixin no-hover {
+  @media (hover: none) {
+    @content;
+  }
+}
+
 @mixin hover-focus {
   @include hover {
     @content;

@@ -3,7 +3,7 @@ import type { MediaItem } from "@/lib/media/types";
 import styles from "./MediaGrid.module.scss";
 import MediaCard from "../MediaCard/MediaCard";
 
-type Props = { title: string; items: MediaItem[] };
+type Props = { title?: string; items: MediaItem[] };
 
 export default function MediaGrid({ title, items }: Props) {
   return (

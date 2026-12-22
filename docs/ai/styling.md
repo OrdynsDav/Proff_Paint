@@ -88,6 +88,8 @@ Container значения используют `cqi`:
 
 `src/styles/_mixins.scss` объявляет `$breakpoints`: `sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`, `xxl: 1536px`. Числовые значения также принимаются.
 
+Всегда сначала используй подходящий миксин из `src/styles/_mixins.scss` для viewport, container, reduced-motion, hover или focus. Прямой медиазапрос `@media` допускается только тогда, когда в `_mixins.scss` нет нужного миксина для требуемого условия.
+
 - `@include up($bp)` — viewport от breakpoint включительно.
 - `@include down($bp)` — viewport строго меньше breakpoint.
 - `@include between($from, $to)` — от нижней границы включительно до верхней не включая.
@@ -95,6 +97,7 @@ Container значения используют `cqi`:
 - `@include cq-down($bp)` — container ниже breakpoint.
 - `@include reduced-motion` — `prefers-reduced-motion: reduce`.
 - `@include hover` — только устройство с hover и точным указателем.
+- `@include no-hover` — устройства без hover.
 - `@include hover-focus` — hover и `:focus-visible`.
 - `@include focus` — `:focus` и `:focus-visible`.
 

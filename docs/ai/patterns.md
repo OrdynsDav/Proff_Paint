@@ -46,6 +46,8 @@ className={cn(styles.container, className)}
 
 Клади stylesheet рядом с компонентом и используй Sass tokens из `src/styles/_variables.scss`, `src/styles/_sizes.scss`, `src/styles/_mixins.scss`. `next.config.ts` уже добавляет эти модули через `additionalData`.
 
+Для адаптивности и других media conditions сначала применяй существующий миксин. Прямой `@media` используй только при отсутствии подходящего миксина.
+
 ```scss
 .root {
   display: grid;
