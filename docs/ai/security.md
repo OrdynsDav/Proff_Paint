@@ -4,14 +4,14 @@
 
 ## Защищённые пути и actions
 
-| Точка входа                                      | Проверка                                                                                 |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `/admin` и `/admin/:path*`                       | `src/proxy.ts` проверяет session cookie и перенаправляет на фиксированный `/admin/login` |
-| `src/app/admin/(panel)/layout.tsx`               | `AdminGate` вызывает `requireAdmin()` внутри `Suspense`                                  |
-| `src/components/admin/AdminMedia/AdminMedia.tsx` | Повторно вызывает `requireAdmin()` перед чтением S3                                      |
-| `upload.ts`, `convert.ts`                        | Каждое защищённое действие вызывает `requireAdmin()`                                     |
-| `request-code.ts`, `verify-code.ts`              | Публичные шаги входа; отдельная валидация, rate limits и challenge flow                  |
-| `cancel-login.ts`, `logout.ts`                   | Очищают challenge/session cookie; предназначены для отказа от входа и выхода             |
+| Точка входа                                                           | Проверка                                                                                 |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `/admin` и `/admin/:path*`                                            | `src/proxy.ts` проверяет session cookie и перенаправляет на фиксированный `/admin/login` |
+| `src/app/admin/(panel)/layout.tsx`                                    | `AdminGate` вызывает `requireAdmin()` внутри `Suspense`                                  |
+| `src/components/admin/AdminMedia/AdminMedia.tsx`                      | Повторно вызывает `requireAdmin()` перед чтением S3                                      |
+| `upload.ts`, `convert.ts`, `delete-media.ts`, `set-media-sections.ts` | Каждое защищённое действие вызывает `requireAdmin()`                                     |
+| `request-code.ts`, `verify-code.ts`                                   | Публичные шаги входа; отдельная валидация, rate limits и challenge flow                  |
+| `cancel-login.ts`, `logout.ts`                                        | Очищают challenge/session cookie; предназначены для отказа от входа и выхода             |
 
 `proxy.ts` — ранняя проверка signed cookie, не единственная защита. Не убирай server-side check из panel layout или из защищённого action. Следуй [рецепту admin-раздела](./recipes.md#раздел-админки).
 
@@ -46,7 +46,8 @@
 ## Валидация и сообщения
 
 - Login `FormData` разбирается через `parseForm()` и `PasswordSchema`/`CodeSchema`.
-- Upload и conversion actions проверяют входные аргументы Valibot schema до работы с S3 или очередью.
+- Upload, conversion, deletion и media-placement actions проверяют входные аргументы Valibot schema до работы с S3 или очередью.
+- Размещение хранится в объектном теге S3 `site-sections`; bucket должен разрешать `GetObjectTagging` и `PutObjectTagging`. Action принимает только сгенерированные ключи `photos/`/`videos/` и известные section IDs.
 - `ADMIN_MESSAGES` и обёртки `fail`/`failField` формируют auth state. Не передавай клиенту `ValiError`, входную форму, env values или exception objects.
 - `loadEnv()` записывает только сообщение ошибки с именами env-переменных. Mailer пишет выбранные поля mail error, а UI показывает безопасное сообщение.
 - `src/app/admin/_actions/upload.ts` и `src/lib/media/queue.ts` логируют исходный `error`. Состав ошибки зависит от источника и здесь не проверяется; не копируй этот способ в новые действия.

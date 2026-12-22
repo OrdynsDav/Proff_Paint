@@ -17,7 +17,7 @@ export default function MediaGrid({ title, items }: Props) {
       ) : (
         <ul className={styles.grid}>
           {items.map((item) => (
-            <li key={item.key}>
+            <li key={`${item.key}:${item.sections.join(",")}`}>
               <MediaCard item={item} />
             </li>
           ))}

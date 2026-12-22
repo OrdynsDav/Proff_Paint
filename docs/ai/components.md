@@ -39,20 +39,20 @@
 
 У всех перечисленных ниже секций props отсутствуют; контент читается из `siteConfig` или data imports. Они серверные.
 
-| Компонент      | Путь                                                    | Использование / не используй                                                         |
-| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `About`        | `src/components/sections/About/About.tsx`               | Главная; не используй на route без `siteConfig.about`                                |
-| `Amenities`    | `src/components/sections/Amenities/Amenities.tsx`       | Главная; не используй для другого набора данных без изменения `siteConfig.amenities` |
-| `Faq`          | `src/components/sections/Faq/Faq.tsx`                   | Прайс-страница; не используй как общий FAQ с внешними props — props нет              |
-| `GalleryHero`  | `src/components/sections/GalleryHero/GalleryHero.tsx`   | Gallery route; не используй как hero с произвольной конфигурацией                    |
-| `Hero`         | `src/components/sections/Hero/Hero.tsx`                 | Главная; не используй как универсальный hero                                         |
-| `HowWeWork`    | `src/components/sections/HowWeWork/HowWeWork.tsx`       | Главная; не используй для иного процесса без `siteConfig.howWeWork`                  |
-| `Partners`     | `src/components/sections/Partners/Partners.tsx`         | Главная; получает `partners` из `src/data/site.ts` внутри компонента                 |
-| `PhotoGallery` | `src/components/sections/PhotoGallery/PhotoGallery.tsx` | Gallery route; использует статический `siteConfig.gallery`, не S3                    |
-| `PriceFactors` | `src/components/sections/PriceFactors/PriceFactors.tsx` | Price route; не используй без `siteConfig.priceFactors`                              |
-| `PriceHero`    | `src/components/sections/PriceHero/PriceHero.tsx`       | Price route; не используй как универсальный hero                                     |
-| `PriceList`    | `src/components/sections/PriceList/PriceList.tsx`       | Price route; не используй без `siteConfig.priceList`                                 |
-| `Projects`     | `src/components/sections/Projects/Projects.tsx`         | Главная; не используй как галерею категорий                                          |
+| Компонент      | Путь                                                    | Использование / не используй                                                                  |
+| -------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `About`        | `src/components/sections/About/About.tsx`               | Главная; не используй на route без `siteConfig.about`                                         |
+| `Amenities`    | `src/components/sections/Amenities/Amenities.tsx`       | Главная; не используй для другого набора данных без изменения `siteConfig.amenities`          |
+| `Faq`          | `src/components/sections/Faq/Faq.tsx`                   | Прайс-страница; не используй как общий FAQ с внешними props — props нет                       |
+| `GalleryHero`  | `src/components/sections/GalleryHero/GalleryHero.tsx`   | Gallery route; не используй как hero с произвольной конфигурацией                             |
+| `Hero`         | `src/components/sections/Hero/Hero.tsx`                 | Главная; назначенное медиа заменяет фон из `siteConfig`, не используй как универсальный hero  |
+| `HowWeWork`    | `src/components/sections/HowWeWork/HowWeWork.tsx`       | Главная; не используй для иного процесса без `siteConfig.howWeWork`                           |
+| `Partners`     | `src/components/sections/Partners/Partners.tsx`         | Главная; получает `partners` из `src/data/site.ts` внутри компонента                          |
+| `PhotoGallery` | `src/components/sections/PhotoGallery/PhotoGallery.tsx` | Gallery route; назначенное медиа заменяет изображения статических слотов `siteConfig.gallery` |
+| `PriceFactors` | `src/components/sections/PriceFactors/PriceFactors.tsx` | Price route; не используй без `siteConfig.priceFactors`                                       |
+| `PriceHero`    | `src/components/sections/PriceHero/PriceHero.tsx`       | Price route; не используй как универсальный hero                                              |
+| `PriceList`    | `src/components/sections/PriceList/PriceList.tsx`       | Price route; не используй без `siteConfig.priceList`                                          |
+| `Projects`     | `src/components/sections/Projects/Projects.tsx`         | Главная; не используй как галерею категорий                                                   |
 
 ## Blocks
 
@@ -83,8 +83,8 @@
 | `AdminMedia` — `src/components/admin/AdminMedia/AdminMedia.tsx`                  | Props нет                                                                                                                  | Async Server Component                                | `src/app/admin/(panel)/page.tsx`; не импортируй в client component                                        |
 | `AdminShell` — `src/components/admin/AdminShell/AdminShell.tsx`                  | `children: ReactNode`                                                                                                      | Server                                                | `AdminGate` в panel layout; не используй как auth check                                                   |
 | `DropOverlay` — `src/components/admin/DropOverlay/DropOverlay.tsx`               | `busy: boolean`                                                                                                            | Входит в client graph через `MediaUploader`           | Не используй как upload handler                                                                           |
-| `MediaCard` — `src/components/admin/MediaCard/MediaCard.tsx`                     | `item: MediaItem`                                                                                                          | Server                                                | Используется `MediaGrid`; не используй без `MediaItem` из media library                                   |
-| `MediaGrid` — `src/components/admin/MediaGrid/MediaGrid.tsx`                     | `title: string`, `items: MediaItem[]`                                                                                      | Server                                                | `AdminMedia`; не используй для статической публичной галереи                                              |
+| `MediaCard` — `src/components/admin/MediaCard/MediaCard.tsx`                     | `item: MediaItem`                                                                                                          | Client                                                | `MediaGrid`; удаляет фото и сохраняет выбранные секции размещения через server actions                    |
+| `MediaGrid` — `src/components/admin/MediaGrid/MediaGrid.tsx`                     | `title?: string`, `items: MediaItem[]`                                                                                     | Server                                                | `AdminMedia`; не используй для статической публичной галереи                                              |
 | `MediaUploader` — `src/components/admin/MediaUploader/MediaUploader.tsx`         | Props нет                                                                                                                  | Client                                                | `AdminMedia`; не используй без защищённых upload actions и S3 configuration                               |
 | `AutoRefresh` — `src/components/admin/PendingVideos/AutoRefresh.tsx`             | Props нет; вызывает `router.refresh()` раз в 5 секунд                                                                      | Client                                                | Добавляется `PendingVideos`, пока есть queued/processing items; не размещай постоянно вне этого состояния |
 | `PendingVideos` — `src/components/admin/PendingVideos/PendingVideos.tsx`         | `items: PendingVideo[]`                                                                                                    | Server; содержит client child `AutoRefresh`           | `AdminMedia`; не используй для полной S3 media list                                                       |

@@ -25,28 +25,29 @@
 
 ## Routes и actions
 
-| Файл                                         | Назначение, exports и основные зависимости                                                                    |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `src/app/layout.tsx`                         | Root layout и `metadata`; `next/font/google`, `globals.scss`                                                  |
-| `src/app/(site)/layout.tsx`                  | `SiteLayout`; `Header`, `Footer`, `hasSession`, `Suspense`                                                    |
-| `src/app/(site)/page.tsx`                    | `Home`; собирает главные sections, `ViewTransition`                                                           |
-| `src/app/(site)/gallery/page.tsx`            | `Gallery`; `GalleryHero`, `PhotoGallery`, `ViewTransition`                                                    |
-| `src/app/(site)/price/page.tsx`              | `Price`; price sections, `Faq`, `ViewTransition`                                                              |
-| `src/app/(site)/typography/page.tsx`         | `TypographyPage`; dev-only `Text` showcase, `notFound()` в production                                         |
-| `src/app/(site)/typography/page.module.scss` | Стиль typography showcase                                                                                     |
-| `src/app/admin/layout.tsx`                   | Admin metadata robots и `AdminLayout`; не требует сессию для login route                                      |
-| `src/app/admin/error.tsx`                    | Client error boundary; рендерит `AdminError`                                                                  |
-| `src/app/admin/login/page.tsx`               | Metadata и `AdminLogin`                                                                                       |
-| `src/app/admin/(panel)/layout.tsx`           | `AdminPanelLayout`; `AdminGate` вызывает `requireAdmin()` и рендерит `AdminShell` внутри Suspense             |
-| `src/app/admin/(panel)/page.tsx`             | Admin landing page; `AdminMedia` внутри Suspense                                                              |
-| `src/app/admin/_actions/cancel-login.ts`     | `cancelLoginAction`; очищает challenge cookie                                                                 |
-| `src/app/admin/_actions/convert.ts`          | `retryConversion`; проверяет admin, Valibot key, enqueue, refresh                                             |
-| `src/app/admin/_actions/logout.ts`           | `logoutAction`; очищает session и redirect login                                                              |
-| `src/app/admin/_actions/request-code.ts`     | `requestCodeAction`; rate limit, password schema, mailer, challenge, masked email                             |
-| `src/app/admin/_actions/upload.ts`           | `startUpload`, `signUploadPart`, `completeUpload`, `abortUpload`; admin check, S3 actions, cache invalidation |
-| `src/app/admin/_actions/verify-code.ts`      | `verifyCodeAction`; rate limit, schema, challenge, set session, redirect                                      |
-| `src/proxy.ts`                               | Named `proxy` и `config`; ранняя проверка session cookie для `/admin`                                         |
-| `src/app/api/**`                             | Отслеживаемых route handlers нет                                                                              |
+| Файл                                           | Назначение, exports и основные зависимости                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `src/app/layout.tsx`                           | Root layout и `metadata`; `next/font/google`, `globals.scss`                                                  |
+| `src/app/(site)/layout.tsx`                    | `SiteLayout`; `Header`, `Footer`, `hasSession`, `Suspense`                                                    |
+| `src/app/(site)/page.tsx`                      | `Home`; собирает главные sections, `ViewTransition`                                                           |
+| `src/app/(site)/gallery/page.tsx`              | `Gallery`; `GalleryHero`, `PhotoGallery`, `ViewTransition`                                                    |
+| `src/app/(site)/price/page.tsx`                | `Price`; price sections, `Faq`, `ViewTransition`                                                              |
+| `src/app/(site)/typography/page.tsx`           | `TypographyPage`; dev-only `Text` showcase, `notFound()` в production                                         |
+| `src/app/(site)/typography/page.module.scss`   | Стиль typography showcase                                                                                     |
+| `src/app/admin/layout.tsx`                     | Admin metadata robots и `AdminLayout`; не требует сессию для login route                                      |
+| `src/app/admin/error.tsx`                      | Client error boundary; рендерит `AdminError`                                                                  |
+| `src/app/admin/login/page.tsx`                 | Metadata и `AdminLogin`                                                                                       |
+| `src/app/admin/(panel)/layout.tsx`             | `AdminPanelLayout`; `AdminGate` вызывает `requireAdmin()` и рендерит `AdminShell` внутри Suspense             |
+| `src/app/admin/(panel)/page.tsx`               | Admin landing page; `AdminMedia` внутри Suspense                                                              |
+| `src/app/admin/_actions/cancel-login.ts`       | `cancelLoginAction`; очищает challenge cookie                                                                 |
+| `src/app/admin/_actions/convert.ts`            | `retryConversion`; проверяет admin, Valibot key, enqueue, refresh                                             |
+| `src/app/admin/_actions/set-media-sections.ts` | `setMediaSections`; проверяет admin и Valibot, хранит назначения медиа в S3 object tags, инвалидирует кэш     |
+| `src/app/admin/_actions/logout.ts`             | `logoutAction`; очищает session и redirect login                                                              |
+| `src/app/admin/_actions/request-code.ts`       | `requestCodeAction`; rate limit, password schema, mailer, challenge, masked email                             |
+| `src/app/admin/_actions/upload.ts`             | `startUpload`, `signUploadPart`, `completeUpload`, `abortUpload`; admin check, S3 actions, cache invalidation |
+| `src/app/admin/_actions/verify-code.ts`        | `verifyCodeAction`; rate limit, schema, challenge, set session, redirect                                      |
+| `src/proxy.ts`                                 | Named `proxy` и `config`; ранняя проверка session cookie для `/admin`                                         |
+| `src/app/api/**`                               | Отслеживаемых route handlers нет                                                                              |
 
 ## Config, data и helpers
 
@@ -163,16 +164,17 @@
 
 | Файл                             | Exports и зависимости                                                                       |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
-| `src/lib/media/constants.ts`     | Cache tag, image/video extensions, prefixes, file input `ACCEPT`                            |
+| `src/lib/media/constants.ts`     | Cache tag, media section IDs/labels/capacities, image/video extensions, prefixes, `ACCEPT`  |
 | `src/lib/media/convert-video.ts` | `convertVideo`; child process `nice`/`ffmpeg`, S3 download/upload/delete, temp directory    |
 | `src/lib/media/env.ts`           | `getS3Env`; Valibot validation for S3 env names                                             |
-| `src/lib/media/get-media.ts`     | `getMedia`; `use cache`, `cacheTag`, `cacheLife("hours")`, `listMedia`; no call site found  |
-| `src/lib/media/list-media.ts`    | `listObjects`, `listMedia`; S3 pagination and object URLs                                   |
+| `src/lib/media/get-media.ts`     | `getMedia`, `getMediaForSection`; `use cache`, `cacheTag`, `cacheLife("hours")`             |
+| `src/lib/media/list-media.ts`    | `listObjects`, `listMedia`; S3 pagination, placement tags and object URLs                   |
 | `src/lib/media/multipart.ts`     | `startMultipart`, `signPart`, `completeMultipart`, `abortMultipart`; S3 multipart APIs      |
+| `src/lib/media/placement.ts`     | `getMediaSections`, `updateMediaSections`; reads and updates the S3 `site-sections` tag     |
 | `src/lib/media/queue.ts`         | `enqueueConversion`, `listPending`; process-local serialized queue and status map           |
 | `src/lib/media/s3.ts`            | `getS3`; lazily cached `S3Client` and `getS3Env`                                            |
 | `src/lib/media/schemas.ts`       | `fileSchema`, `uploadRefSchema`, `partSchema`, `incomingKeySchema`; Valibot key constraints |
-| `src/lib/media/types.ts`         | `MediaKind`, `MediaItem`, `ConvertStatus`, `PendingVideo`, `StartResult`                    |
+| `src/lib/media/types.ts`         | `MediaKind`, `MediaItem`, `MediaSection`, `ConvertStatus`, `PendingVideo`, `StartResult`    |
 
 ## Styles, public assets и прочее
 

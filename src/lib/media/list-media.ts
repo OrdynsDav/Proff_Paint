@@ -2,6 +2,7 @@ import { paginateListObjectsV2 } from "@aws-sdk/client-s3";
 import { PREFIX } from "./constants";
 import { getS3 } from "./s3";
 import type { MediaItem, MediaKind } from "./types";
+import { getMediaSections } from "./placement";
 
 export async function listObjects(prefix: string) {
   const { client, bucket } = getS3();
@@ -31,10 +32,24 @@ export async function listMedia(kind: MediaKind): Promise<MediaItem[]> {
   const { bucket, endpoint } = getS3();
   const base = `${endpoint.replace(/\/$/, "")}/${bucket}`;
   const objects = await listObjects(PREFIX[kind]);
+  const media: MediaItem[] = new Array(objects.length);
+  let nextIndex = 0;
 
-  return objects.map((object) => ({
-    ...object,
-    kind,
-    url: `${base}/${object.key}`,
-  }));
+  async function loadSections() {
+    while (nextIndex < objects.length) {
+      const index = nextIndex++;
+      const object = objects[index];
+      media[index] = {
+        ...object,
+        kind,
+        url: `${base}/${object.key}`,
+        sections: await getMediaSections(object.key),
+      };
+    }
+  }
+
+  await Promise.all(
+    Array.from({ length: Math.min(8, objects.length) }, loadSections),
+  );
+  return media;
 }

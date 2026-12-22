@@ -7,7 +7,7 @@ import { deleteMediaObject } from "@/lib/media/delete-media";
 import { MEDIA_CACHE_TAG } from "@/lib/media/constants";
 import { photoKeySchema } from "@/lib/media/schemas";
 
-export type DeleteMediaResult = { ok: true } | { ok: false; error: string };
+type DeleteMediaResult = { ok: true } | { ok: false; error: string };
 
 export async function deleteMedia(key: unknown): Promise<DeleteMediaResult> {
   await requireAdmin();

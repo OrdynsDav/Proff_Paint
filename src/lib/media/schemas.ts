@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { MEDIA_SECTION_IDS } from "./constants";
 
 export const fileSchema = v.object({
   name: v.string(),
@@ -30,3 +31,19 @@ export const partSchema = v.object({
 export const incomingKeySchema = v.pipe(key, v.startsWith("incoming/"));
 
 export const photoKeySchema = v.pipe(key, v.startsWith("photos/"));
+
+const mediaKey = v.pipe(
+  v.string(),
+  v.regex(
+    /^(photos|videos)\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
+  ),
+);
+
+export const mediaPlacementSchema = v.object({
+  key: mediaKey,
+  sections: v.pipe(
+    v.array(v.picklist(MEDIA_SECTION_IDS)),
+    v.maxLength(MEDIA_SECTION_IDS.length),
+    v.check((sections) => new Set(sections).size === sections.length),
+  ),
+});

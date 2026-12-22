@@ -6,9 +6,15 @@ import Text from "@/components/shared/Text/Text";
 import { ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import styles from "./Projects.module.scss";
+import { getMediaForSection } from "@/lib/media/get-media";
 
-export default function Projects() {
+export default async function Projects() {
   const { label, title, items } = siteConfig.projects;
+  const media = await getMediaForSection("projects", "image");
+  const slides = items.map((item, index) => ({
+    ...item,
+    src: media[index]?.url ?? item.src,
+  }));
 
   return (
     <Section
@@ -21,7 +27,7 @@ export default function Projects() {
         </Button>
       }
     >
-      <ProjectsSlider items={items} />
+      <ProjectsSlider items={slides} />
     </Section>
   );
 }

@@ -5,9 +5,11 @@ import Container from "@/components/shared/Container/Container";
 import SectionHeading from "@/components/shared/SectionHeading/SectionHeading";
 import Button from "@/components/shared/Button/Button";
 import SkeletonImage from "@/components/shared/SkeletonImage/SkeletonImage";
+import { getMediaForSection } from "@/lib/media/get-media";
 
-export default function PriceHero() {
+export default async function PriceHero() {
   const { label, title, description, links, image } = siteConfig.priceHero;
+  const [heroImage] = await getMediaForSection("price-hero", "image");
 
   return (
     <section className={styles.hero}>
@@ -33,7 +35,7 @@ export default function PriceHero() {
           </div>
           <div className={styles.hero__picture}>
             <SkeletonImage
-              src={image.src}
+              src={heroImage?.url ?? image.src}
               alt="Картинка главной секции на странице прайс листа"
               width={image.width}
               height={image.height}

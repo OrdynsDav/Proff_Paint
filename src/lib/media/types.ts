@@ -1,3 +1,7 @@
+import type { MediaSection } from "./constants";
+
+export type { MediaSection } from "./constants";
+
 export type MediaKind = "image" | "video";
 
 export type MediaItem = {
@@ -6,6 +10,7 @@ export type MediaItem = {
   kind: MediaKind;
   size: number;
   uploadedAt: string;
+  sections: MediaSection[];
 };
 
 export type ConvertStatus = "queued" | "processing" | "error" | "stopped";
