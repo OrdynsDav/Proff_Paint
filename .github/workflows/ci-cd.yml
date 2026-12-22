@@ -44,6 +44,7 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: production
     steps:
       - name: Checkout (репозиторий в формате sha256)
         env:
