@@ -9,7 +9,7 @@
 | `/admin` и `/admin/:path*`                                            | `src/proxy.ts` проверяет session cookie и перенаправляет на фиксированный `/admin/login` |
 | `src/app/admin/(panel)/layout.tsx`                                    | `AdminGate` вызывает `requireAdmin()` внутри `Suspense`                                  |
 | `src/components/admin/AdminMedia/AdminMedia.tsx`                      | Повторно вызывает `requireAdmin()` перед чтением S3                                      |
-| `upload.ts`, `convert.ts`, `delete-media.ts`, `set-media-sections.ts` | Каждое защищённое действие вызывает `requireAdmin()`                                     |
+| `upload.ts`, `convert.ts`, `delete-media.ts`, `save-section-media.ts` | Каждое защищённое действие вызывает `requireAdmin()`                                     |
 | `request-code.ts`, `verify-code.ts`                                   | Публичные шаги входа; отдельная валидация, rate limits и challenge flow                  |
 | `cancel-login.ts`, `logout.ts`                                        | Очищают challenge/session cookie; предназначены для отказа от входа и выхода             |
 
@@ -47,7 +47,7 @@
 
 - Login `FormData` разбирается через `parseForm()` и `PasswordSchema`/`CodeSchema`.
 - Upload, conversion, deletion и media-placement actions проверяют входные аргументы Valibot schema до работы с S3 или очередью.
-- Размещение хранится в объектном теге S3 `site-sections`; bucket должен разрешать `GetObjectTagging` и `PutObjectTagging`. Action принимает только сгенерированные ключи `photos/`/`videos/` и известные section IDs.
+- Размещение и gallery metadata хранятся в тегах S3; bucket должен разрешать `GetObjectTagging` и `PutObjectTagging`. Action принимает только сгенерированные ключи фото, известные section IDs и категории галереи.
 - `ADMIN_MESSAGES` и обёртки `fail`/`failField` формируют auth state. Не передавай клиенту `ValiError`, входную форму, env values или exception objects.
 - `loadEnv()` записывает только сообщение ошибки с именами env-переменных. Mailer пишет выбранные поля mail error, а UI показывает безопасное сообщение.
 - `src/app/admin/_actions/upload.ts` и `src/lib/media/queue.ts` логируют исходный `error`. Состав ошибки зависит от источника и здесь не проверяется; не копируй этот способ в новые действия.

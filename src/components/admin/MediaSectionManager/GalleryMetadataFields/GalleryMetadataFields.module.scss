@@ -1,0 +1,19 @@
+.fields {
+  display: grid;
+  gap: $gap-sm;
+  margin-top: $gap-xs;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-3xs;
+}
+
+.label {
+  color: $color-text-on-light;
+}
+
+.error {
+  color: $color-error;
+}

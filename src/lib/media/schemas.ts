@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { galleryCategories } from "@/data/site";
 import { MEDIA_SECTION_IDS } from "./constants";
 
 export const fileSchema = v.object({
@@ -35,15 +36,58 @@ export const photoKeySchema = v.pipe(key, v.startsWith("photos/"));
 const mediaKey = v.pipe(
   v.string(),
   v.regex(
-    /^(photos|videos)\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
+    /^photos\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
   ),
 );
 
-export const mediaPlacementSchema = v.object({
-  key: mediaKey,
-  sections: v.pipe(
-    v.array(v.picklist(MEDIA_SECTION_IDS)),
-    v.maxLength(MEDIA_SECTION_IDS.length),
-    v.check((sections) => new Set(sections).size === sections.length),
+const galleryCategory = v.pipe(
+  v.string(),
+  v.maxLength(32),
+  v.check((id) =>
+    galleryCategories.some((category) => category.id === id && id !== "all"),
   ),
+);
+
+const sectionMediaItemSchema = v.object({
+  key: mediaKey,
+  title: v.optional(
+    v.pipe(
+      v.string(),
+      v.maxLength(200),
+      v.check((value) => value.trim() !== ""),
+    ),
+  ),
+  description: v.optional(
+    v.pipe(
+      v.string(),
+      v.maxLength(256),
+      v.check((value) => value.trim() !== ""),
+    ),
+  ),
+  category: v.optional(galleryCategory),
 });
+
+export const sectionMediaSchema = v.pipe(
+  v.object({
+    section: v.picklist(MEDIA_SECTION_IDS),
+    items: v.pipe(
+      v.array(sectionMediaItemSchema),
+      v.maxLength(12),
+      v.check(
+        (items) => new Set(items.map((item) => item.key)).size === items.length,
+      ),
+    ),
+  }),
+  v.check(({ section, items }) =>
+    section === "gallery"
+      ? items.every((item) =>
+          Boolean(item.title && item.description && item.category),
+        )
+      : items.every(
+          (item) =>
+            item.title === undefined &&
+            item.description === undefined &&
+            item.category === undefined,
+        ),
+  ),
+);

@@ -1,8 +1,3 @@
-.card {
-  display: grid;
-  gap: $gap-xs;
-}
-
 .frame {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -45,46 +40,11 @@
   }
 }
 
-.placement {
-  font-size: $text-sm;
-}
-
-.placement summary {
-  cursor: pointer;
-}
-
-.placementFields {
-  display: grid;
-  gap: $gap-2xs;
-  margin: $gap-2xs 0 0;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
-  padding: $gap-xs;
-}
-
-.placementFields legend {
-  padding: 0 $gap-2xs;
-}
-
-.placementOption {
-  display: flex;
-  align-items: flex-start;
-  gap: $gap-2xs;
-  cursor: pointer;
-}
-
-.placementOption input {
-  flex: 0 0 auto;
-  margin-top: 0.15em;
-}
-
-.placementError {
-  color: $color-error;
-}
-
-.imageFrame {
-  width: 100%;
-  height: 100%;
+.frame .imageFrame {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
 }
 
 .image {
