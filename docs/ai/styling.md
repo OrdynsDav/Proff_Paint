@@ -108,7 +108,7 @@ Container значения используют `cqi`:
 Используй этот подход для похожих состояний общего компонента, как в существующих файлах:
 
 - `Button`: `data-variant`, `data-size`, `data-rounded`, `data-full`.
-- `Text`: `data-size`, `data-fluid`, `data-weight`, `data-variant`, `data-leading`.
+- `Text`: `data-size`, `data-fluid`, `data-weight`, `data-variant`, `data-leading`, `data-lines` for line clamping.
 - `Section`: `data-variant`, `data-spacing`.
 - `Skeleton`: `data-variant`, `data-animation`, `data-tone`, `data-rounded`.
 - `SkeletonImage`: `data-status`.

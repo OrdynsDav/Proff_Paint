@@ -15,14 +15,14 @@ export default async function AdminMedia() {
     listMedia("video"),
     listPending(),
   ]);
-  const mediaKey = images.map(({ key }) => key).join("|");
+  const mediaKey = [...images, ...videos].map(({ key }) => key).join("|");
 
   return (
     <div className={styles.media}>
       <MediaUploader />
       <PendingVideos items={pending} />
       <AdminTabs images={images} videos={videos} />
-      <MediaSectionManager key={mediaKey} images={images} />
+      <MediaSectionManager key={mediaKey} images={images} videos={videos} />
     </div>
   );
 }

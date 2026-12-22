@@ -5,8 +5,8 @@ import { cn } from "@/helpers/cn";
 import styles from "./VideoPlayer.module.scss";
 
 type VideoPlayerProps = {
-  src: string;
-  webm?: string;
+  src?: string;
+  webm: string;
   poster?: string;
   label: string;
   // false — слайд не текущий, видео ставится на паузу
@@ -38,8 +38,8 @@ export default function VideoPlayer({
       playsInline
       preload="metadata"
     >
-      {webm && <source src={webm} type="video/webm" />}
-      <source src={src} type="video/mp4" />
+      <source src={webm} type="video/webm" />
+      {src && <source src={src} type="video/mp4" />}
     </video>
   );
 }

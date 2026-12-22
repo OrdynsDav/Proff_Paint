@@ -60,16 +60,22 @@ export async function saveSectionMedia(
     };
   }
 
-  if (selected.some((item) => !item.key.startsWith(PREFIX.image))) {
+  if (
+    selected.some(
+      (item) =>
+        !item.key.startsWith(PREFIX.image) &&
+        !(gallery && item.key.startsWith(PREFIX.video)),
+    )
+  ) {
     return { ok: false, error: "Недопустимый тип медиа" };
   }
 
   const imageLimit = gallery
-    ? MEDIA_SECTION_IMAGE_LIMITS.gallery
+    ? undefined
     : SINGLE_MEDIA_SECTIONS.includes(section)
       ? 1
       : MEDIA_SECTION_IMAGE_LIMITS[section];
-  if (selected.length > (imageLimit ?? 0)) {
+  if (imageLimit !== undefined && selected.length > imageLimit) {
     return {
       ok: false,
       error: "Выбрано больше медиа, чем доступно мест в секции",
@@ -78,14 +84,18 @@ export async function saveSectionMedia(
 
   let changed = false;
   try {
-    const images = await listMedia("image");
-    const existingByKey = new Map(images.map((item) => [item.key, item]));
+    const [images, videos] = await Promise.all([
+      listMedia("image"),
+      gallery ? listMedia("video") : Promise.resolve([]),
+    ]);
+    const mediaItems = [...images, ...videos];
+    const existingByKey = new Map(mediaItems.map((item) => [item.key, item]));
     if (selected.some((item) => !existingByKey.has(item.key))) {
       return { ok: false, error: "Один из выбранных файлов не найден" };
     }
 
     const selectedByKey = new Map(selected.map((item) => [item.key, item]));
-    for (const media of images) {
+    for (const media of mediaItems) {
       const selectedItem = selectedByKey.get(media.key);
       const hasSection = media.sections.includes(section);
       const nextSections = selectedItem

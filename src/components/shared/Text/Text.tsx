@@ -18,6 +18,7 @@ type OwnProps<T extends ElementType> = {
   weight?: Weight;
   variant?: Variant;
   leading?: Leading;
+  lines?: number;
   typograf?: boolean;
   className?: string;
   children?: ReactNode;
@@ -38,12 +39,21 @@ export default function Text<T extends ElementType = "p">({
   weight = "normal",
   variant = "default",
   leading = "normal",
+  lines,
   typograf = true,
   className,
   children,
   ...rest
 }: TextProps<T>) {
   const Component: ElementType = as ?? "p";
+  const lineClamp =
+    lines !== undefined && Number.isInteger(lines) && lines > 0
+      ? lines
+      : undefined;
+  const textStyle =
+    lineClamp === undefined
+      ? rest.style
+      : { ...rest.style, WebkitLineClamp: lineClamp };
 
   return (
     <Component
@@ -54,6 +64,8 @@ export default function Text<T extends ElementType = "p">({
       data-variant={variant}
       data-leading={leading}
       {...rest}
+      data-lines={lineClamp}
+      style={textStyle}
     >
       {typograf ? typographChildren(children) : children}
     </Component>

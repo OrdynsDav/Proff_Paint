@@ -1,14 +1,13 @@
 "use client";
 
 import Button from "@/components/shared/Button/Button";
-import Text from "@/components/shared/Text/Text";
 import type { GalleryMediaMetadata, MediaItem } from "@/lib/media/types";
 import GalleryMetadataFields from "../GalleryMetadataFields/GalleryMetadataFields";
 import MediaThumbnail from "../MediaThumbnail/MediaThumbnail";
 import styles from "./SectionPhoto.module.scss";
 
 type Props = {
-  image: MediaItem;
+  item: MediaItem;
   gallery: boolean;
   metadata?: GalleryMediaMetadata;
   pending: boolean;
@@ -17,7 +16,7 @@ type Props = {
 };
 
 export default function SectionPhoto({
-  image,
+  item,
   gallery,
   metadata,
   pending,
@@ -25,13 +24,16 @@ export default function SectionPhoto({
   onMetadataChange,
 }: Props) {
   const project = metadata ?? { title: "", description: "", category: "" };
-  const filename = image.key.split("/").at(-1) ?? "Фото";
+  const filename = item.key.split("/").at(-1) ?? "Медиа";
 
   return (
     <article className={styles.card}>
       <MediaThumbnail
-        src={image.url}
-        alt={project.title || "Фотография в секции"}
+        item={item}
+        alt={
+          project.title ||
+          (item.kind === "video" ? "Видео проекта" : "Фото проекта")
+        }
       />
       <div className={styles.details}>
         <Button

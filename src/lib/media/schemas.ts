@@ -36,7 +36,7 @@ export const photoKeySchema = v.pipe(key, v.startsWith("photos/"));
 const mediaKey = v.pipe(
   v.string(),
   v.regex(
-    /^photos\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
+    /^(photos|videos)\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
   ),
 );
 
@@ -72,7 +72,6 @@ export const sectionMediaSchema = v.pipe(
     section: v.picklist(MEDIA_SECTION_IDS),
     items: v.pipe(
       v.array(sectionMediaItemSchema),
-      v.maxLength(12),
       v.check(
         (items) => new Set(items.map((item) => item.key)).size === items.length,
       ),
@@ -85,6 +84,7 @@ export const sectionMediaSchema = v.pipe(
         )
       : items.every(
           (item) =>
+            item.key.startsWith("photos/") &&
             item.title === undefined &&
             item.description === undefined &&
             item.category === undefined,

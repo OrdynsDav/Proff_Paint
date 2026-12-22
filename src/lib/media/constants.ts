@@ -36,7 +36,6 @@ export const MEDIA_SECTION_IMAGE_LIMITS: Partial<Record<MediaSection, number>> =
     amenities: 5,
     projects: 5,
     "gallery-hero": 3,
-    gallery: 12,
   };
 
 export const IMAGE_TYPES = {

@@ -7,36 +7,49 @@ import MediaThumbnail from "../MediaThumbnail/MediaThumbnail";
 import styles from "./MediaPicker.module.scss";
 
 type Props = {
-  images: MediaItem[];
+  items: MediaItem[];
+  gallery: boolean;
   disabled: boolean;
   onAdd: (key: string) => void;
 };
 
-export default function MediaPicker({ images, disabled, onAdd }: Props) {
+export default function MediaPicker({
+  items,
+  gallery,
+  disabled,
+  onAdd,
+}: Props) {
   return (
-    <section className={styles.picker} aria-label="Загруженные фото">
+    <section className={styles.picker} aria-label="Загруженные медиафайлы">
       <Text as="h3" size="base" weight="semibold">
-        Выберите загруженное фото
+        {gallery ? "Выберите загруженное фото или видео" : "Выберите фото"}
       </Text>
 
-      {images.length === 0 ? (
+      {items.length === 0 ? (
         <Text size="sm" variant="muted">
-          Все загруженные фото уже находятся в этой секции.
+          Все подходящие медиафайлы уже находятся в этой секции.
         </Text>
       ) : (
         <ul className={styles.grid}>
-          {images.map((image) => {
+          {items.map((item) => {
+            const filename = item.key.split("/").at(-1) ?? "Медиа";
             return (
-              <li key={image.key}>
-                <Button
-                  className={styles.option}
-                  type="button"
-                  variant="outline"
-                  disabled={disabled}
-                  onClick={() => onAdd(image.key)}
-                >
-                  <MediaThumbnail alt="" src={image.url} />
-                </Button>
+              <li key={item.key}>
+                <div className={styles.option}>
+                  <MediaThumbnail item={item} alt={filename} />
+                  <Text size="xs" className={styles.filename}>
+                    {filename}
+                  </Text>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={disabled}
+                    onClick={() => onAdd(item.key)}
+                  >
+                    {item.kind === "video" ? "Добавить видео" : "Добавить фото"}
+                  </Button>
+                </div>
               </li>
             );
           })}

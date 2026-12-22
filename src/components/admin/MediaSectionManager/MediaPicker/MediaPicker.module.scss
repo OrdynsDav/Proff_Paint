@@ -24,11 +24,10 @@
 }
 
 .option {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  outline: none;
+  display: grid;
+  align-content: start;
+  gap: $gap-xs;
+  min-width: 0;
 }
 
 .filename {

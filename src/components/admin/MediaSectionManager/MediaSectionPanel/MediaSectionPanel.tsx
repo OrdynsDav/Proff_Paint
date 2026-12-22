@@ -12,15 +12,15 @@ import styles from "./MediaSectionPanel.module.scss";
 
 type Props = {
   section: MediaSection;
-  images: MediaItem[];
-  availableImages: MediaItem[];
-  imageLimit: number;
+  items: MediaItem[];
+  availableItems: MediaItem[];
+  sectionLimit?: number;
   galleryMetadata: Record<string, GalleryMediaMetadata>;
   pending: boolean;
   error: string;
   saved: boolean;
-  onAddImage: (key: string) => void;
-  onRemoveImage: (key: string) => void;
+  onAddMedia: (key: string) => void;
+  onRemoveMedia: (key: string) => void;
   onMetadataChange: (
     key: string,
     field: keyof GalleryMediaMetadata,
@@ -31,21 +31,21 @@ type Props = {
 
 export default function MediaSectionPanel({
   section,
-  images,
-  availableImages,
-  imageLimit,
+  items,
+  availableItems,
+  sectionLimit,
   galleryMetadata,
   pending,
   error,
   saved,
-  onAddImage,
-  onRemoveImage,
+  onAddMedia,
+  onRemoveMedia,
   onMetadataChange,
   onSave,
 }: Props) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const gallery = section === "gallery";
-  const canAdd = images.length < imageLimit;
+  const canAdd = sectionLimit === undefined || items.length < sectionLimit;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,9 +56,11 @@ export default function MediaSectionPanel({
     <form className={styles.panel} onSubmit={submit}>
       <div className={styles.header}>
         <Text size="sm" weight="semibold">
-          {`В секции: ${images.length} из ${imageLimit}`}
+          {gallery
+            ? `Проектов в галерее: ${items.length} (без ограничений)`
+            : `В секции: ${items.length} из ${sectionLimit}`}
         </Text>
-        {canAdd && availableImages.length > 0 && (
+        {canAdd && availableItems.length > 0 && (
           <Button
             type="button"
             size="sm"
@@ -67,23 +69,27 @@ export default function MediaSectionPanel({
             aria-expanded={pickerOpen}
             onClick={() => setPickerOpen((open) => !open)}
           >
-            {pickerOpen ? "Закрыть список фото" : "Добавить фото"}
+            {pickerOpen
+              ? "Закрыть список"
+              : gallery
+                ? "Добавить фото или видео"
+                : "Добавить фото"}
           </Button>
         )}
       </div>
 
-      {images.length > 0 ? (
+      {items.length > 0 ? (
         <ul className={styles.photos}>
-          {images.map((image) => (
-            <li key={image.key}>
+          {items.map((item) => (
+            <li key={item.key}>
               <SectionPhoto
-                image={image}
+                item={item}
                 gallery={gallery}
-                metadata={galleryMetadata[image.key]}
+                metadata={galleryMetadata[item.key]}
                 pending={pending}
-                onRemove={() => onRemoveImage(image.key)}
+                onRemove={() => onRemoveMedia(item.key)}
                 onMetadataChange={(field, value) =>
-                  onMetadataChange(image.key, field, value)
+                  onMetadataChange(item.key, field, value)
                 }
               />
             </li>
@@ -92,33 +98,39 @@ export default function MediaSectionPanel({
       ) : (
         <div className={styles.empty}>
           <Text weight="medium">
-            В эту секцию пока не добавлены фотографии.
+            В эту секцию пока не добавлены медиафайлы.
           </Text>
-          {availableImages.length > 0 ? (
+          {availableItems.length > 0 ? (
             <Text size="sm" variant="muted">
-              Нажмите «Добавить фото», чтобы выбрать из уже загруженных.
+              Нажмите «Добавить», чтобы выбрать из уже загруженной медиатеки.
             </Text>
           ) : (
             <Text size="sm" variant="muted">
-              Сначала загрузите фото в медиатеку выше.
+              Сначала загрузите медиа в библиотеку выше.
             </Text>
           )}
         </div>
       )}
 
-      {images.length > 0 && canAdd && availableImages.length === 0 && (
+      {items.length > 0 && canAdd && availableItems.length === 0 && (
         <Text size="sm" variant="muted">
-          Других загруженных фотографий для добавления нет.
+          Других загруженных медиафайлов для добавления нет.
         </Text>
       )}
 
       {pickerOpen && canAdd && (
         <MediaPicker
-          images={availableImages}
+          items={availableItems}
+          gallery={gallery}
           disabled={pending}
           onAdd={(key) => {
-            onAddImage(key);
-            if (images.length + 1 >= imageLimit) setPickerOpen(false);
+            onAddMedia(key);
+            if (
+              sectionLimit !== undefined &&
+              items.length + 1 >= sectionLimit
+            ) {
+              setPickerOpen(false);
+            }
           }}
         />
       )}

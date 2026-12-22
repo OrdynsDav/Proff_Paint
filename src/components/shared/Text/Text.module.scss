@@ -67,6 +67,12 @@ $variants: (
   .text {
     margin: 0;
     font-family: var(--font-montserrat), sans-serif;
+
+    &[data-lines] {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+    }
   }
 
   // порядок важен: сначала фиксированный размер, потом fluid

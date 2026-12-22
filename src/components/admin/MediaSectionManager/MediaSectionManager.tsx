@@ -17,12 +17,13 @@ import styles from "./MediaSectionManager.module.scss";
 
 type Props = {
   images: MediaItem[];
+  videos: MediaItem[];
 };
 
-function getImageLimit(section: MediaSection) {
+function getSectionLimit(section: MediaSection): number | undefined {
   return SINGLE_MEDIA_SECTIONS.includes(section)
     ? 1
-    : (MEDIA_SECTION_IMAGE_LIMITS[section] ?? 0);
+    : MEDIA_SECTION_IMAGE_LIMITS[section];
 }
 
 function initialSelections(items: MediaItem[]) {
@@ -32,7 +33,9 @@ function initialSelections(items: MediaItem[]) {
       section,
       items
         .filter(
-          (item) => item.kind === "image" && item.sections.includes(section),
+          (item) =>
+            (section === "gallery" || item.kind === "image") &&
+            item.sections.includes(section),
         )
         .map((item) => item.key),
     );
@@ -52,34 +55,39 @@ function initialGalleryMetadata(items: MediaItem[]) {
   return metadata;
 }
 
-export default function MediaSectionManager({ images }: Props) {
+export default function MediaSectionManager({ images, videos }: Props) {
+  const media = [...images, ...videos];
   const [section, setSection] = useState<MediaSection>("home-hero");
   const [selectedBySection, setSelectedBySection] = useState(() =>
-    initialSelections(images),
+    initialSelections(media),
   );
   const [galleryMetadata, setGalleryMetadata] = useState(() =>
-    initialGalleryMetadata(images),
+    initialGalleryMetadata(media),
   );
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
 
   const selectedKeys = selectedBySection.get(section) ?? [];
-  const selectedImages = images.filter((item) =>
-    selectedKeys.includes(item.key),
+  const selectedKeySet = new Set(selectedKeys);
+  const selectedMedia = media.filter((item) => selectedKeySet.has(item.key));
+  const availableMedia = media.filter(
+    (item) =>
+      (section === "gallery" || item.kind === "image") &&
+      !selectedKeySet.has(item.key),
   );
-  const availableImages = images.filter(
-    (item) => item.kind === "image" && !selectedKeys.includes(item.key),
-  );
-  const imageLimit = getImageLimit(section);
+  const sectionLimit = getSectionLimit(section);
 
-  function addImage(key: string) {
-    const image = images.find((item) => item.key === key);
-    if (!image || image.kind !== "image") return;
+  function addMedia(key: string) {
+    const item = media.find((mediaItem) => mediaItem.key === key);
+    if (!item || (section !== "gallery" && item.kind !== "image")) return;
 
     setSelectedBySection((current) => {
       const currentKeys = current.get(section) ?? [];
-      if (currentKeys.includes(key) || currentKeys.length >= imageLimit) {
+      if (
+        currentKeys.includes(key) ||
+        (sectionLimit !== undefined && currentKeys.length >= sectionLimit)
+      ) {
         return current;
       }
 
@@ -91,7 +99,7 @@ export default function MediaSectionManager({ images }: Props) {
     setSaved(false);
   }
 
-  function removeImage(key: string) {
+  function removeMedia(key: string) {
     setSelectedBySection((current) => {
       const next = new Map(current);
       next.set(
@@ -128,7 +136,7 @@ export default function MediaSectionManager({ images }: Props) {
       setSaved(false);
 
       try {
-        const items = selectedImages.map((item) =>
+        const items = selectedMedia.map((item) =>
           section === "gallery"
             ? {
                 key: item.key,
@@ -140,7 +148,7 @@ export default function MediaSectionManager({ images }: Props) {
         if (result.ok) setSaved(true);
         else setError(result.error);
       } catch {
-        setError("Не удалось сохранить изображения для секции");
+        setError("Не удалось сохранить медиа для секции");
       }
     });
   }
@@ -148,7 +156,7 @@ export default function MediaSectionManager({ images }: Props) {
   return (
     <section className={styles.root}>
       <Text as="h2" size="lg" weight="bold" leading="tight">
-        Изображения по секциям
+        Медиа по секциям
       </Text>
 
       <div className={styles.sections} aria-label="Секции сайта" role="group">
@@ -173,21 +181,21 @@ export default function MediaSectionManager({ images }: Props) {
       </div>
 
       <Text size="sm" variant="muted">
-        Сначала загрузите фото в медиатеку, затем добавьте нужные в секцию.
+        Сначала загрузите медиа в библиотеку, затем добавьте нужное в секцию.
       </Text>
 
       <MediaSectionPanel
         key={section}
         section={section}
-        images={selectedImages}
-        availableImages={availableImages}
-        imageLimit={imageLimit}
+        items={selectedMedia}
+        availableItems={availableMedia}
+        sectionLimit={sectionLimit}
         galleryMetadata={galleryMetadata}
         pending={pending}
         error={error}
         saved={saved}
-        onAddImage={addImage}
-        onRemoveImage={removeImage}
+        onAddMedia={addMedia}
+        onRemoveMedia={removeMedia}
         onMetadataChange={updateMetadata}
         onSave={save}
       />
