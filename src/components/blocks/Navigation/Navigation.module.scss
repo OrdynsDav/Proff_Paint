@@ -1,0 +1,44 @@
+.nav {
+  display: flex;
+
+  @include down(sm) {
+    display: none;
+  }
+
+  &__list {
+    display: flex;
+    gap: $gap-sm-cq;
+  }
+
+  &__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.25rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 0.07rem;
+      background-color: $color-primary;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    @include hover-focus {
+      &::after {
+        transform: scaleX(1);
+      }
+
+      .nav__text {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__text {
+    transition: color 0.2s;
+  }
+}

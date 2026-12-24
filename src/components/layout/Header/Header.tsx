@@ -10,6 +10,7 @@ import Image from "next/image";
 import MobileMenu from "../MobileMenu/MobileMenu";
 import { usePathname } from "next/navigation";
 import { cn } from "@/helpers/cn";
+import Navigation from "@/components/blocks/Navigation/Navigation";
 
 export default function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
@@ -32,32 +33,7 @@ export default function Header({ isAdmin = false }: { isAdmin?: boolean }) {
           >
             <Image src="/logo-removebg.png" alt="" width={120} height={90} />
           </Link>
-          <nav className={styles.headerNav}>
-            <ul className={styles.headerNav__list}>
-              {navItems.map(({ label, href }) => {
-                return (
-                  <li key={label}>
-                    <Link
-                      className={styles.headerNav__link}
-                      href={href}
-                      transitionTypes={[
-                        href === ROUTES.home ? "nav-back" : "nav-forward",
-                      ]}
-                    >
-                      <Text
-                        className={styles.headerNav__text}
-                        size="sm"
-                        variant="paper"
-                        weight="medium"
-                      >
-                        {label}
-                      </Text>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          <Navigation isAdmin={isAdmin} />
           <MobileMenu isAdmin={isAdmin} />
         </div>
       </Container>
