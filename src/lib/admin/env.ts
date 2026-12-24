@@ -17,6 +17,11 @@ const EnvSchema = v.object({
   ADMIN_CODE_TTL_MINUTES: toNumber(1, 60, "10"),
   ADMIN_SESSION_TTL_HOURS: toNumber(1, 168, "8"),
 
+  // Куда слать заявки; пусто — на ADMIN_EMAIL
+  LEAD_EMAIL: v.optional(
+    v.union([v.literal(""), v.pipe(v.string(), v.email())]),
+  ),
+
   SMTP_HOST: v.pipe(v.string(), v.nonEmpty()),
   SMTP_PORT: toNumber(1, 65535, "465"),
   SMTP_SECURE: v.pipe(

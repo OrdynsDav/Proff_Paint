@@ -45,3 +45,22 @@ export async function sendLoginCode(code: string): Promise<void> {
     throw error;
   }
 }
+
+type Lead = { name: string; phone: string; message: string };
+
+export async function sendLead({ name, phone, message }: Lead): Promise<void> {
+  const env = getAdminEnv();
+
+  try {
+    // только text: пользовательский ввод не попадает в HTML
+    await getTransport().sendMail({
+      from: env.SMTP_FROM,
+      to: env.LEAD_EMAIL || env.ADMIN_EMAIL,
+      subject: "Новая заявка с сайта Proff-Paint",
+      text: `Имя: ${name}\nТелефон: ${phone}\nСообщение: ${message || "не указано"}`,
+    });
+  } catch (error) {
+    resetTransport();
+    throw error;
+  }
+}

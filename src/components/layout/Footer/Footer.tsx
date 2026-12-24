@@ -5,6 +5,7 @@ import Image from "next/image";
 import Text from "@/components/shared/Text/Text";
 import FooterForm from "@/components/blocks/FooterForm/FooterForm";
 import { getMediaForSection } from "@/lib/media/get-media";
+import { sendLeadAction } from "@/app/(site)/_actions/send-lead";
 
 export default async function Footer() {
   const { bg, bgHeight, bgWidth, title, subtitle } = siteConfig.footer;
@@ -37,7 +38,7 @@ export default async function Footer() {
               </Text>
               <Text variant="paper">{subtitle}</Text>
             </div>
-            <FooterForm />
+            <FooterForm onSubmit={sendLeadAction} />
           </div>
         </div>
       </Container>

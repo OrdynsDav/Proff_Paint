@@ -3,7 +3,6 @@ import Button from "@/components/shared/Button/Button";
 import Section from "@/components/shared/Section/Section";
 import { siteConfig } from "@/config/site";
 import styles from "./Amenities.module.scss";
-import { ROUTES } from "@/config/routes";
 import { getMediaForSection } from "@/lib/media/get-media";
 
 export default async function Amenities() {
@@ -19,7 +18,7 @@ export default async function Amenities() {
       className={styles.amenities}
       label={label}
       title={title}
-      action={<Button href={ROUTES.price}>Рассчитать стоимость</Button>}
+      action={<Button href={"#footer"}>Рассчитать стоимость</Button>}
     >
       <ul className={styles.amenities__list}>
         {cards.map((props) => {
