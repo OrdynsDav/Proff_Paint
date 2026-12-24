@@ -71,12 +71,26 @@ export default function GalleryBrowser({
                 onClick={() => setOpenIndex(index)}
               >
                 <span className={styles.image}>
-                  <SkeletonImage
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  />
+                  {item.src ? (
+                    <SkeletonImage
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    />
+                  ) : (
+                    item.type === "video" && (
+                      // #t=0.1 заставляет браузер показать кадр
+                      <video
+                        src={`${item.videoWebm}#t=0.1`}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        tabIndex={-1}
+                        aria-hidden="true"
+                      />
+                    )
+                  )}
                   {item.type === "video" && (
                     <span className={styles.play} aria-hidden="true">
                       <svg viewBox="0 0 24 24">

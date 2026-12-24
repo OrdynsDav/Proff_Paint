@@ -9,11 +9,14 @@ import { getS3 } from "./s3";
 import type { GalleryMediaMetadata } from "./types";
 
 const SECTIONS_TAG = "site-sections";
+
 const GALLERY_TAGS = {
   title: "gallery-title",
   description: "gallery-description",
   category: "gallery-category",
+  poster: "gallery-poster",
 } as const;
+
 const GALLERY_TAG_KEYS = Object.values(GALLERY_TAGS);
 
 function isMediaSection(value: string): value is MediaSection {
@@ -32,6 +35,7 @@ export async function getMediaPlacement(key: string) {
   const title = getGalleryValue(GALLERY_TAGS.title);
   const description = getGalleryValue(GALLERY_TAGS.description);
   const category = getGalleryValue(GALLERY_TAGS.category);
+  const poster = getGalleryValue(GALLERY_TAGS.poster);
 
   return {
     sections: sectionValue
@@ -39,7 +43,7 @@ export async function getMediaPlacement(key: string) {
       : [],
     gallery:
       title !== undefined || description !== undefined || category !== undefined
-        ? { title, description, category }
+        ? { title, description, category, poster }
         : undefined,
   };
 }
@@ -70,6 +74,10 @@ export async function updateMediaSections(
       { Key: GALLERY_TAGS.description, Value: gallery.description },
       { Key: GALLERY_TAGS.category, Value: gallery.category },
     );
+
+    if (gallery.poster) {
+      tags.push({ Key: GALLERY_TAGS.poster, Value: gallery.poster });
+    }
   }
 
   await client.send(

@@ -8,6 +8,7 @@ export type GalleryMediaMetadata = {
   title: string;
   description: string;
   category: string;
+  poster?: string; // ключ фото-обложки, только для видео
 };
 
 export type MediaItem = {

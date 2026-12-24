@@ -5,16 +5,16 @@ import * as v from "valibot";
 import { requireAdmin } from "@/lib/admin/session";
 import { deleteMediaObject } from "@/lib/media/delete-media";
 import { MEDIA_CACHE_TAG } from "@/lib/media/constants";
-import { photoKeySchema } from "@/lib/media/schemas";
+import { mediaKeySchema } from "@/lib/media/schemas";
 
 type DeleteMediaResult = { ok: true } | { ok: false; error: string };
 
 export async function deleteMedia(key: unknown): Promise<DeleteMediaResult> {
   await requireAdmin();
 
-  const parsed = v.safeParse(photoKeySchema, key);
+  const parsed = v.safeParse(mediaKeySchema, key);
   if (!parsed.success) {
-    return { ok: false, error: "Недопустимый ключ фотографии" };
+    return { ok: false, error: "Недопустимый ключ файла" };
   }
 
   try {
@@ -23,6 +23,6 @@ export async function deleteMedia(key: unknown): Promise<DeleteMediaResult> {
     refresh();
     return { ok: true };
   } catch {
-    return { ok: false, error: "Не удалось удалить фотографию" };
+    return { ok: false, error: "Не удалось удалить файл" };
   }
 }

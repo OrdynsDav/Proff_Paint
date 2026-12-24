@@ -44,12 +44,18 @@ function initialSelections(items: MediaItem[]) {
 }
 
 function initialGalleryMetadata(items: MediaItem[]) {
+  const keys = new Set(items.map((item) => item.key));
   const metadata: Record<string, GalleryMediaMetadata> = {};
+
   for (const item of items) {
     metadata[item.key] = {
       title: item.gallery?.title ?? "",
       description: item.gallery?.description ?? "",
       category: item.gallery?.category ?? "",
+      poster:
+        item.gallery?.poster && keys.has(item.gallery.poster)
+          ? item.gallery.poster
+          : undefined,
     };
   }
   return metadata;
@@ -123,6 +129,7 @@ export default function MediaSectionManager({ images, videos }: Props) {
         title: current[key]?.title ?? "",
         description: current[key]?.description ?? "",
         category: current[key]?.category ?? "",
+        poster: current[key]?.poster,
         [field]: value,
       },
     }));
@@ -141,6 +148,8 @@ export default function MediaSectionManager({ images, videos }: Props) {
             ? {
                 key: item.key,
                 ...galleryMetadata[item.key],
+                // пустая строка значит «без обложки»
+                poster: galleryMetadata[item.key]?.poster || undefined,
               }
             : { key: item.key },
         );
@@ -188,6 +197,7 @@ export default function MediaSectionManager({ images, videos }: Props) {
         key={section}
         section={section}
         items={selectedMedia}
+        images={images}
         availableItems={availableMedia}
         sectionLimit={sectionLimit}
         galleryMetadata={galleryMetadata}

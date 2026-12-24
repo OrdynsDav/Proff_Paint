@@ -31,9 +31,7 @@ export const partSchema = v.object({
 
 export const incomingKeySchema = v.pipe(key, v.startsWith("incoming/"));
 
-export const photoKeySchema = v.pipe(key, v.startsWith("photos/"));
-
-const mediaKey = v.pipe(
+export const mediaKeySchema = v.pipe(
   v.string(),
   v.regex(
     /^(photos|videos)\/\d+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.[a-z0-9]{1,5}$/,
@@ -49,7 +47,7 @@ const galleryCategory = v.pipe(
 );
 
 const sectionMediaItemSchema = v.object({
-  key: mediaKey,
+  key: mediaKeySchema,
   title: v.optional(
     v.pipe(
       v.string(),
@@ -65,6 +63,7 @@ const sectionMediaItemSchema = v.object({
     ),
   ),
   category: v.optional(galleryCategory),
+  poster: v.optional(v.pipe(mediaKeySchema, v.startsWith("photos/"))),
 });
 
 export const sectionMediaSchema = v.pipe(
@@ -80,14 +79,20 @@ export const sectionMediaSchema = v.pipe(
   v.check(({ section, items }) =>
     section === "gallery"
       ? items.every((item) =>
-          Boolean(item.title && item.description && item.category),
+          Boolean(
+            item.title &&
+            item.description &&
+            item.category &&
+            (!item.poster || item.key.startsWith("videos/")),
+          ),
         )
       : items.every(
           (item) =>
             item.key.startsWith("photos/") &&
             item.title === undefined &&
             item.description === undefined &&
-            item.category === undefined,
+            item.category === undefined &&
+            item.poster === undefined,
         ),
   ),
 );
