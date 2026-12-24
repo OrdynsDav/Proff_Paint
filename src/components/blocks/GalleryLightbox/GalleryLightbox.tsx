@@ -101,7 +101,7 @@ export default function GalleryLightbox({
                   <div className={cn(styles.media, "swiper-no-swiping")}>
                     <VideoPlayer
                       src={slide.videoSrc}
-                      webm={slide.videoWebm}
+                      webm={slide.src ? slide.videoWebm : `${slide.videoWebm}#t=0.1`}
                       poster={slide.src}
                       label={slide.alt}
                       active={i === index}

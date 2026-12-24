@@ -37,7 +37,8 @@ function sameGallery(
   return (
     current?.title === next?.title &&
     current?.description === next?.description &&
-    current?.category === next?.category
+    current?.category === next?.category &&
+    current?.poster === next?.poster
   );
 }
 
@@ -90,7 +91,13 @@ export async function saveSectionMedia(
     ]);
     const mediaItems = [...images, ...videos];
     const existingByKey = new Map(mediaItems.map((item) => [item.key, item]));
-    if (selected.some((item) => !existingByKey.has(item.key))) {
+    if (
+      selected.some(
+        (item) =>
+          !existingByKey.has(item.key) ||
+          (item.poster && !existingByKey.has(item.poster)),
+      )
+    ) {
       return { ok: false, error: "Один из выбранных файлов не найден" };
     }
 
@@ -110,6 +117,7 @@ export async function saveSectionMedia(
           title: selectedItem.title,
           description: selectedItem.description,
           category: selectedItem.category,
+          poster: selectedItem.poster,
         };
       }
 

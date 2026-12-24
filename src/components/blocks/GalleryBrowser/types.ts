@@ -4,7 +4,6 @@ export type GalleryCategory = {
 };
 
 type GalleryBase = {
-  src: string; // фото или постер видео
   alt: string;
   title: string;
   description: string;
@@ -12,5 +11,10 @@ type GalleryBase = {
 };
 
 export type GalleryItem =
-  | (GalleryBase & { type?: "image" })
-  | (GalleryBase & { type: "video"; videoSrc?: string; videoWebm: string });
+  | (GalleryBase & { type?: "image"; src: string })
+  | (GalleryBase & {
+      type: "video";
+      src?: string; // обложка, без неё показываем кадр из видео
+      videoSrc?: string;
+      videoWebm: string;
+    });

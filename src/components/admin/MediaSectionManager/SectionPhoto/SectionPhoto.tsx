@@ -4,6 +4,7 @@ import Button from "@/components/shared/Button/Button";
 import type { GalleryMediaMetadata, MediaItem } from "@/lib/media/types";
 import GalleryMetadataFields from "../GalleryMetadataFields/GalleryMetadataFields";
 import MediaThumbnail from "../MediaThumbnail/MediaThumbnail";
+import CoverPicker from "../CoverPicker/CoverPicker";
 import styles from "./SectionPhoto.module.scss";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
   pending: boolean;
   onRemove: () => void;
   onMetadataChange: (field: keyof GalleryMediaMetadata, value: string) => void;
+  images: MediaItem[]
 };
 
 export default function SectionPhoto({
@@ -21,6 +23,7 @@ export default function SectionPhoto({
   metadata,
   pending,
   onRemove,
+  images,
   onMetadataChange,
 }: Props) {
   const project = metadata ?? { title: "", description: "", category: "" };
@@ -47,6 +50,14 @@ export default function SectionPhoto({
           Убрать из секции
         </Button>
 
+        {gallery && item.kind === "video" && (
+          <CoverPicker
+            images={images}
+            value={project.poster}
+            disabled={pending}
+            onChange={(key) => onMetadataChange("poster", key)}
+          />
+        )}
         {gallery && (
           <GalleryMetadataFields
             metadata={project}

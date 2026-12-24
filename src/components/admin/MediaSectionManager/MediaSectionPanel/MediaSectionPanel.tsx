@@ -14,6 +14,7 @@ type Props = {
   section: MediaSection;
   items: MediaItem[];
   availableItems: MediaItem[];
+  images: MediaItem[];
   sectionLimit?: number;
   galleryMetadata: Record<string, GalleryMediaMetadata>;
   pending: boolean;
@@ -32,6 +33,7 @@ type Props = {
 export default function MediaSectionPanel({
   section,
   items,
+  images,
   availableItems,
   sectionLimit,
   galleryMetadata,
@@ -91,6 +93,7 @@ export default function MediaSectionPanel({
                 onMetadataChange={(field, value) =>
                   onMetadataChange(item.key, field, value)
                 }
+                images={images}
               />
             </li>
           ))}

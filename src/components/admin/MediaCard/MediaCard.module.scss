@@ -86,10 +86,36 @@
   text-align: center;
 }
 
-.media {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: $radius-md;
-  background: $color-dark;
+// у видео нет затемнения, а кнопка в углу, чтобы не перекрывать плеер
+.videoFrame {
+  &::before {
+    content: none;
+  }
+
+  .media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-md;
+    background: $color-dark;
+  }
+
+  .delete {
+    top: $gap-xs;
+    right: $gap-xs;
+    left: auto;
+    transform: none;
+    opacity: 1;
+
+    &:disabled {
+      opacity: 0.7;
+    }
+  }
+
+  .error {
+    top: $gap-xs;
+    right: auto;
+    bottom: auto;
+    max-width: 60%;
+  }
 }
