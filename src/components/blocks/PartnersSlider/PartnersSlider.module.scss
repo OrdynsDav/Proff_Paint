@@ -1,7 +1,35 @@
+// размеры нужны и стилям, и расчёту «помещаются ли логотипы»
+$item-width: 10rem;
+$item-gap: 3rem;
+
 .marquee {
+  position: relative;
+  container-type: inline-size;
   width: 100%;
   overflow: hidden;
   padding-block: 0.5rem;
+}
+
+// белые тени по краям бегущей строки
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(2rem, 10cqi, 8rem);
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(to right, $color-white, transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(to left, $color-white, transparent);
 }
 
 .track {
@@ -16,14 +44,14 @@
 .group {
   display: flex;
   flex-shrink: 0;
-  gap: 3rem;
-  padding-right: 3rem;
+  gap: $item-gap;
+  padding-right: $item-gap;
 }
 
 .item {
   display: flex;
-  flex: 0 0 10rem;
-  width: 10rem;
+  flex: 0 0 $item-width;
+  width: $item-width;
   align-items: center;
   justify-content: center;
 }
@@ -37,6 +65,35 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+// Если все логотипы помещаются в ширину, лента не едет.
+// Container query не умеет считать по переменной, поэтому перебираем количество.
+@for $count from 1 through 12 {
+  @container (min-width: #{$count * $item-width + ($count - 1) * $item-gap}) {
+    .marquee[data-count="#{$count}"] {
+      // лента не едет, тени не нужны
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      .track {
+        width: 100%;
+        animation: none;
+      }
+
+      .group {
+        padding-right: 0;
+      }
+
+      // прячем дубли, нужные только бегущей строке
+      .group + .group,
+      .item:nth-child(n + #{$count + 1}) {
+        display: none;
+      }
+    }
+  }
 }
 
 @keyframes partners-marquee {

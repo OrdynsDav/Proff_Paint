@@ -60,7 +60,9 @@ export default function MediaSectionPanel({
         <Text size="sm" weight="semibold">
           {gallery
             ? `Проектов в галерее: ${items.length} (без ограничений)`
-            : `В секции: ${items.length} из ${sectionLimit}`}
+            : sectionLimit === undefined
+              ? `В секции: ${items.length} (без ограничений)`
+              : `В секции: ${items.length} из ${sectionLimit}`}
         </Text>
         {canAdd && availableItems.length > 0 && (
           <Button

@@ -1,5 +1,3 @@
-"use client";
-
 import SkeletonImage from "@/components/shared/SkeletonImage/SkeletonImage";
 import type { Partner } from "@/data/site";
 import styles from "./PartnersSlider.module.scss";
@@ -28,9 +26,10 @@ function PartnerLogo({ name, logo }: Partner) {
 }
 
 export default function PartnersSlider({ partners }: PartnersSliderProps) {
-  if (partners.length === 0) return null;
+  const count = partners.length;
+  if (count === 0) return null;
 
-  const repeat = Math.ceil(MIN_ITEMS_PER_GROUP / partners.length);
+  const repeat = Math.ceil(MIN_ITEMS_PER_GROUP / count);
   const groupItems = Array.from({ length: repeat }, (_, r) =>
     partners.map((partner) => ({ partner, key: `${partner.id}-${r}` })),
   ).flat();
@@ -38,6 +37,7 @@ export default function PartnersSlider({ partners }: PartnersSliderProps) {
   return (
     <div
       className={styles.marquee}
+      data-count={count}
       role="region"
       aria-label="Логотипы партнёров"
     >
